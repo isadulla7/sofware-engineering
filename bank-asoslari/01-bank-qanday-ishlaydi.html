@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1-dars: bank qanday ishlaydi</title>
+<meta name="claude:search" content="O'zbek tilidagi bank ishi asoslari bo'yicha birinchi dars sahifasi: bank qanday pul topadi, balans (aktiv, majburiyat, kapital), debet va kredit, provodka. Kichik bankning balansini operatsiyama-operatsiya o'zgartirib ko'rsatadigan interaktiv simulyator, 20 xonali hisob raqami tuzilishi va o'z-o'zini tekshirish savollari bor. Buxgalteriya darsligi yoki o'quv konspektiga o'xshaydi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mut:light-dark(#555,#a9a9a3);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#ececea,#242422);--y:#ffe600;--yi:#111;--line:light-dark(#111,#ecece8);--up:light-dark(#0a6b2e,#6fd393);--dn:light-dark(#a3170f,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.92em}html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 14px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:500;margin:0 0 14px}
+h3{font-size:20px;margin:22px 0 6px;font-weight:700}
+p{max-width:70ch;margin:0 0 12px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.band{background:var(--con)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+mark{background:var(--y);color:var(--yi);padding:0 4px}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line)}
+nav.scroll a:hover{background:var(--y);color:var(--yi)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;padding:48px 0 40px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.flow svg{width:100%;height:auto;display:block}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--bg);border:1px solid var(--line);padding:20px}
+.band .card{background:var(--con2)}
+.bars .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars .t{height:26px;background:var(--con2);position:relative}
+.bars .f{height:100%;background:var(--ink)}
+.bars .f.neg{background:var(--mut)}
+.bars .f.key{background:var(--y)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars .r{grid-template-columns:minmax(0,1fr) 5em}.bars .t{grid-column:1/-1;order:3}}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:20px 0}
+.eq div{flex:1 1 150px;padding:16px;border:1px solid var(--line);font-size:22px;font-weight:700}
+.eq div small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.eq b{align-self:center;font-size:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--con);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0;font-family:ui-monospace,Consolas,monospace;font-size:clamp(18px,3vw,30px)}
+.acc span{padding:10px 12px;background:var(--con2);border:1px solid var(--line);text-align:center}
+.acc span small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:13px;color:var(--mut)}
+.acc span.hl{background:var(--y);color:var(--yi)}
+.acc span.hl small{color:#333}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:20px}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.op{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.op .no{font-size:14px;color:var(--mut)}
+.op h3{margin:4px 0 10px}
+.prov{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;margin:12px 0;font-size:15px;align-items:baseline}
+.prov .k{font-weight:700}
+.prov .s{font-variant-numeric:tabular-nums;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--y);color:var(--yi);border-color:var(--yi)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);background:var(--bg)}
+@media(max-width:520px){.bal{grid-template-columns:minmax(0,1fr)}}
+.bal>div{padding:14px}
+.bal>div+div{border-left:1px solid var(--line)}
+@media(max-width:520px){.bal>div+div{border-left:0;border-top:1px solid var(--line)}}
+.bal h4{margin:0 0 8px;font-size:15px;text-transform:none}
+.bal .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 4px}
+.bal .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bal .row.ch{background:var(--y);color:var(--yi)}
+.bal .tot{border-top:2px solid var(--line);margin-top:8px;padding-top:6px;font-weight:700}
+.bal .sub{font-size:13px;color:var(--mut);margin-top:10px}
+.ok{margin-top:10px;font-size:15px;padding:10px 12px;border:1px solid var(--line)}
+.jr{margin-top:20px}
+.jr td{font-size:14px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.rule .card h3{margin-top:0}
+.big{font-size:20px;font-weight:700}
+details{border:1px solid var(--line);padding:12px 16px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:10px 0 0}
+footer{padding:40px 0 60px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.bal .row{transition:background .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="w">
+<nav class="scroll" aria-label="Bo'limlar">
+<a href="./">← Bank asoslari</a>
+<a href="#nima">1. Bank nima</a><a href="#daromad">2. Qanday pul topadi</a><a href="#balans">3. Balans</a><a href="#debet">4. Debet va kredit</a><a href="#hisob">5. Hisob raqami</a><a href="#sim">6. Simulyator</a><a href="#iabs">7. iABSda</a><a href="#savol">Savollar</a>
+</nav>
+</div></header>
+
+<div class="w">
+<div class="hero">
+<div>
+<p class="mut small">Bank ishi asoslari · 1-dars</p>
+<h1>Bank birovning pulini arzon oladi, boshqaga qimmatroq beradi. Hammasi shu farqdan boshlanadi.</h1>
+<p>Bu darsda to'rt narsani tushunamiz: bank qanday pul topadi, balans nima, debet va kredit qaysi tomonda turadi, va har bir operatsiya iABSda qanday provodkaga aylanadi. Oxirida kichik bank bilan o'zingiz "o'ynab" ko'rasiz.</p>
+</div>
+<div class="flow" aria-label="Pul oqimi sxemasi">
+<svg viewBox="0 0 640 380" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)">
+<rect x="230" y="120" width="180" height="140" fill="var(--y)" stroke="var(--ink)"/>
+<rect x="20" y="40" width="160" height="90" fill="var(--con)"/>
+<rect x="20" y="250" width="160" height="90" fill="var(--con)"/>
+<rect x="460" y="40" width="160" height="90" fill="var(--con)"/>
+<rect x="460" y="250" width="160" height="90" fill="var(--con)"/>
+<path d="M180 80 Q 210 90 228 140" marker-end="url(#ar)"/>
+<path d="M232 240 Q 210 290 182 300" marker-end="url(#ar)" stroke-dasharray="6 5"/>
+<path d="M412 140 Q 430 90 458 82" marker-end="url(#ar)"/>
+<path d="M458 300 Q 430 290 412 240" marker-end="url(#ar)" stroke-dasharray="6 5"/>
+</g>
+<g font-family="Hanken Grotesk,sans-serif" text-anchor="middle" fill="var(--ink)">
+<text x="320" y="178" font-size="26" font-weight="700" fill="#111">BANK</text>
+<text x="320" y="206" font-size="15" fill="#111">marja: 26% − 18% = 8%</text>
+<text x="320" y="230" font-size="13" fill="#111">+ komissiyalar</text>
+<text x="100" y="78" font-size="16" font-weight="700">Omonatchilar</text>
+<text x="100" y="102" font-size="14">pul qo'yadi</text>
+<text x="100" y="288" font-size="16" font-weight="700">Omonatchilar</text>
+<text x="100" y="312" font-size="14">18% foiz oladi</text>
+<text x="540" y="78" font-size="16" font-weight="700">Qarz oluvchilar</text>
+<text x="540" y="102" font-size="14">kredit oladi</text>
+<text x="540" y="288" font-size="16" font-weight="700">Qarz oluvchilar</text>
+<text x="540" y="312" font-size="14">26% foiz to'laydi</text>
+<text x="200" y="66" font-size="13" fill="var(--mut)">1 mlrd so'm</text>
+<text x="440" y="66" font-size="13" fill="var(--mut)">1 mlrd so'm</text>
+</g>
+</svg>
+<p class="mut small">Uzluksiz chiziq: asosiy pul. Uzuq chiziq: foiz. Foizlar namuna sifatida olingan.</p>
+</div>
+</div>
+</div>
+
+<section id="nima"><div class="w">
+<h2>1. Bank nima: pul vositachisi</h2>
+<p>Tasavvur qiling, Toshkentda ikki odam bor. Birida 100 million so'm bo'sh turibdi, uni qayerga qo'yishni bilmaydi. Ikkinchisi do'kon ochmoqchi, unga 100 million kerak, lekin u birinchi odamni tanimaydi va unga ishonmaydi ham. Bank ularning o'rtasida turadi: birinchisidan pulni <b>depozit</b> qilib oladi, ikkinchisiga <b>kredit</b> qilib beradi.</p>
+<p>Muhim nuqta: omonatchi pulini bankka beradi, kredit oluvchiga emas. Agar kredit oluvchi qarzni qaytarmasa ham, bank omonatchiga pulini qaytarishga majbur. Ya'ni <mark>risk bankning zimmasida</mark>. Bank shu risk uchun haq oladi, bu haq foizlar farqida yashirin.</p>
+<p>Bankning uchta asosiy vazifasi bor:</p>
+<div class="g2">
+<div class="card"><h3>Pul yig'ish</h3><p>Aholi va korxonalardan depozitlar, hisob raqamlardagi qoldiqlar. Bu bankning "xom ashyosi".</p></div>
+<div class="card"><h3>Pul joylashtirish</h3><p>Kreditlar, qimmatli qog'ozlar, boshqa banklardagi mablag'lar. Bu bankning "mahsuloti".</p></div>
+<div class="card"><h3>To'lov xizmati</h3><p>O'tkazmalar, kartalar, kassa, konvertatsiya. Pul oqib o'tadi, bank har bir qadam uchun komissiya oladi.</p></div>
+</div>
+</div></section>
+
+<section id="daromad" class="band"><div class="w">
+<h2>2. Bank qanday pul topadi</h2>
+<p>Bankning foydasi ikki katta manbadan keladi. Birinchisi <b>foiz daromadi</b>: kreditdan olgan foizi minus depozitga to'lagan foizi. Bu farqni <b>sof foiz daromadi</b> deyishadi, banklar foydasining katta qismi shu. Ikkinchisi <b>komissiya daromadi</b>: o'tkazma, karta xizmati, naqd pul yechish, valyuta ayirboshlash uchun olinadigan haqlar.</p>
+<p>Keyin xarajatlar ketadi: xodimlar maoshi, ofis, IT (masalan iABS litsenziyasi), soliq. Va yana bitta bankka xos xarajat bor: <b>zaxira (rezerv)</b>. Bank har bir kreditni qaytmay qolishi mumkinligini oldindan hisobga olib, foydasidan bir qismini chetga qo'yadi. Kredit qancha "yomon" bo'lsa, zaxira shuncha katta.</p>
+<h3>Namuna: bir yil davomidagi o'rtacha bank (mlrd so'm)</h3>
+<div class="bars" id="bars"></div>
+<p class="mut small">Raqamlar o'ylab topilgan namuna, faqat tuzilishni ko'rsatish uchun.</p>
+<p>Ko'ryapsizmi: 250 mlrd foiz daromadidan oxirida 40 mlrd sof foyda qoladi. Shuning uchun bank uchun ikki narsa hayotiy: <mark>kreditlar qaytishi</mark> (aks holda zaxira yeb qo'yadi) va <mark>arzon pul topish</mark> (talab qilib olinguncha hisoblardagi qoldiq bank uchun eng arzon pul, chunki unga deyarli foiz to'lanmaydi).</p>
+</div></section>
+
+<section id="balans"><div class="w">
+<h2>3. Balans: bankning "suratga olingan" holati</h2>
+<p>Balans bu ma'lum bir kunga bankda nima borligi va u qayerdan kelganini ko'rsatadigan jadval. Ikki tomoni bor va ular doim teng bo'ladi:</p>
+<div class="eq">
+<div>Aktivlar<small>bank pulini qayerga qo'ygan</small></div>
+<b>=</b>
+<div>Majburiyatlar<small>bank kimdan qarz olgan</small></div>
+<b>+</b>
+<div>Kapital<small>egalarining o'z puli</small></div>
+</div>
+<p>Oddiy hayotdan misol: siz 300 million so'mlik uy oldingiz, 200 millionini ipoteka bilan, 100 millionini o'z jamg'armangizdan to'ladingiz. Sizning "balansingiz": aktiv (uy) 300 = majburiyat (ipoteka) 200 + kapital (o'z pulingiz) 100. Bank ham xuddi shunday, faqat juda ko'p qatorli.</p>
+<div class="g2">
+<div class="card"><h3>Aktivlar (1-sinf hisoblar)</h3>
+<p>Kassadagi naqd pul. Markaziy bankdagi vakillik hisobi (bankning "MBdagi hamyoni"). Boshqa banklardagi mablag'lar. Berilgan kreditlar. Qimmatli qog'ozlar. Bino, kompyuterlar.</p>
+<p class="mut small">Mijozga berilgan kredit bank uchun aktiv: bu pul bankka qaytib keladi va foiz olib keladi.</p></div>
+<div class="card"><h3>Majburiyatlar (2-sinf)</h3>
+<p>Mijozlarning hisob raqamlaridagi pul. Muddatli depozitlar. Boshqa banklardan va MBdan olingan kreditlar. Hisoblangan, lekin hali to'lanmagan foizlar.</p>
+<p class="mut small">Mijozning hisobidagi pul bank uchun majburiyat: bank uni so'ralganda qaytarishi shart.</p></div>
+<div class="card"><h3>Kapital (3-sinf)</h3>
+<p>Ustav kapitali (aksiyadorlar kiritgan pul), taqsimlanmagan foyda, zaxira fondlari.</p>
+<p class="mut small">MB aynan kapitalga qarab bankni nazorat qiladi: kapital yetarliligi 980-shaklning markazida.</p></div>
+</div>
+<h3>Daromad va xarajat qayerda?</h3>
+<p>4-sinf (daromadlar) va 5-sinf (xarajatlar) hisoblar yil davomida alohida yig'iladi. Yil oxirida daromad minus xarajat = foyda, va u kapitalga (taqsimlanmagan foydaga) o'tadi. Ya'ni <b>daromad kapitalni oshiradi, xarajat kamaytiradi</b>. Bu keyingi bo'limda debet/kreditni tushunish uchun kalit.</p>
+</div></section>
+
+<section id="debet" class="band"><div class="w">
+<h2>4. Debet va kredit: chap tomon va o'ng tomon</h2>
+<p>Birinchi navbatda bitta noto'g'ri tushunchani olib tashlaylik. Buxgalteriyada "debet" degani "kirim" ham emas, "chiqim" ham emas. Bu shunchaki <b>hisobning chap tomoni</b>. "Kredit" esa <b>o'ng tomoni</b>. Pul qaysi tomonga yozilganda hisob oshishi hisob turiga bog'liq.</p>
+<div class="rule">
+<div class="card"><h3>Aktiv hisoblar</h3><p class="big">Debet = oshadi<br>Kredit = kamayadi</p><p>Kassaga 10 mln naqd kirdi: kassa hisobi debetlanadi.</p></div>
+<div class="card"><h3>Majburiyat va kapital</h3><p class="big">Kredit = oshadi<br>Debet = kamayadi</p><p>Mijoz hisobiga 10 mln tushdi: mijoz hisobi kreditlanadi.</p></div>
+<div class="card"><h3>Daromad va xarajat</h3><p class="big">Daromad: kredit = oshadi<br>Xarajat: debet = oshadi</p><p>Daromad kapitalni oshiradi, shuning uchun u ham kapital kabi kreditda o'sadi.</p></div>
+</div>
+<h3>Ikki yoqlama yozuv qoidasi</h3>
+<p>Har bir operatsiya kamida ikki hisobga yoziladi: bittasining debetiga, boshqasining kreditiga, <mark>bir xil summada</mark>. Shu yozuvni <b>provodka</b> deyishadi. Shuning uchun balans hech qachon buzilmaydi: bir tomonga qo'shilgan pul, albatta, ikkinchi joyda aks etadi.</p>
+<p>Misol. Aziz aka bankka keldi va 10 million so'm naqd pulni o'z hisobiga qo'ydi:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tomon</th><th>Hisob</th><th>Turi</th><th>Nima bo'ldi</th><th class="n">Summa</th></tr></thead>
+<tbody>
+<tr><td>Debet</td><td>10101 Kassa</td><td>Aktiv</td><td>Kassada pul ko'paydi</td><td class="n">10 000 000</td></tr>
+<tr><td>Kredit</td><td>20206 Jismoniy shaxs talab qilib olinguncha depoziti</td><td>Majburiyat</td><td>Bank Azizga qarzdor bo'ldi</td><td class="n">10 000 000</td></tr>
+</tbody></table></div>
+<h3>Nega bank ko'chirmasida "kredit" kirim bo'ladi?</h3>
+<p>Hisobingizdan ko'chirma olsangiz, pul tushgan qator "Kredit" ustunida turadi. Bu chalkashtiradi, lekin endi sababi aniq: ko'chirma <b>bankning ko'zi bilan</b> yozilgan. Sizning hisobingiz bank uchun majburiyat, majburiyat esa kreditda oshadi. Sizga pul tushdi, demak bankning sizdan qarzi oshdi.</p>
+</div></section>
+
+<section id="hisob"><div class="w">
+<h2>5. 20 xonali hisob raqami nimani bildiradi</h2>
+<p>Har bir mijoz hisobi balans hisobining "bolasi". Masalan, 20206 bu balans hisobi (umumiy "papka"), uning ichida minglab mijozlarning shaxsiy hisob raqamlari ochiladi. 20 xonali raqam shu papka va mijozni birlashtiradi:</p>
+<div class="acc" aria-label="Hisob raqami tuzilishi">
+<span class="hl">20206<small>balans hisobi</small></span>
+<span>000<small>valyuta</small></span>
+<span>7<small>kalit</small></span>
+<span>01234567<small>mijoz kodi</small></span>
+<span>001<small>tartib raqami</small></span>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Qism</th><th>Xona</th><th>Ma'nosi</th></tr></thead>
+<tbody>
+<tr><td>Balans hisobi</td><td>1-5</td><td>Hisoblar rejasidagi kod. Birinchi raqam sinfni bildiradi: 1 aktiv, 2 majburiyat, 3 kapital, 4 daromad, 5 xarajat, 9 balansdan tashqari.</td></tr>
+<tr><td>Valyuta kodi</td><td>6-8</td><td>000 so'm, 840 AQSh dollari, 978 yevro.</td></tr>
+<tr><td>Kalit</td><td>9</td><td>Nazorat raqami. MB formulasi bilan hisoblanadi, raqam noto'g'ri terilsa, to'lov o'tmaydi.</td></tr>
+<tr><td>Mijoz kodi</td><td>10-17</td><td>Mijozning bankdagi noyob kodi.</td></tr>
+<tr><td>Tartib raqami</td><td>18-20</td><td>Bir mijozda bir turdagi bir nechta hisob bo'lsa, ularni ajratadi.</td></tr>
+</tbody></table></div>
+<h3>Darsda uchraydigan balans hisoblar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kod</th><th>Nomi</th><th>Sinf</th></tr></thead>
+<tbody id="coa"></tbody></table></div>
+<p class="mut small">Kodlar MB tasdiqlagan banklar hisobvaraqlari rejasidan olingan. Reja 2022-yilda yangilangan, darsdagi asosiy kodlar mantig'i o'zgarmagan, lekin aniq kodni ishda doim joriy rejadan tekshiring.</p>
+</div></section>
+
+<section id="sim" class="band"><div class="w">
+<h2>6. Kichik bankni o'zingiz yuriting</h2>
+<p>"Namuna bank" endigina ochildi. Quyidagi 8 ta operatsiyani birma-bir bosing. Har birida provodka qanday yozilishini va balansning qaysi qatorlari o'zgarishini (sariq rang) kuzating. Pastda tenglik doim saqlanadi. Summalar million so'mda.</p>
+<div class="sim">
+<div>
+<div class="op" id="op"></div>
+<div class="btns">
+<button id="prev" type="button">Orqaga</button>
+<button id="next" type="button" class="pri">Keyingi operatsiya</button>
+<button id="reset" type="button">Boshidan</button>
+</div>
+</div>
+<div>
+<div class="bal" id="bal"></div>
+<div class="ok" id="ok"></div>
+</div>
+</div>
+<div class="jr scroll"><table class="stack">
+<thead><tr><th>№</th><th>Operatsiya</th><th>Debet</th><th>Kredit</th><th class="n">Summa</th></tr></thead>
+<tbody id="jr"></tbody></table></div>
+</div></section>
+
+<section id="iabs"><div class="w">
+<h2>7. Bu iABSda qanday ko'rinadi</h2>
+<p>Siz dasturchi sifatida buni allaqachon ko'rgansiz, endi biznes ma'nosi bilan qaraymiz.</p>
+<div class="g2">
+<div class="card"><h3>Hujjat → provodka</h3><p>Operatsionist yoki tizim hujjat yaratadi (to'lov topshiriqnomasi, kassa orderi, foiz hisoblash). Hujjat tasdiqlanganda iABS bazasida provodka paydo bo'ladi: debet hisob, kredit hisob, summa, operatsion kun sanasi. Debet summasi doim kredit summasiga teng.</p></div>
+<div class="card"><h3>Operatsion kun</h3><p>Barcha provodkalar ma'lum bir operatsion kunga tegishli. Kun yopilganda har bir hisobning kun oxiridagi qoldig'i (saldo) va aylanmalari (debet va kredit oborot) qayd etiladi. Kun yopilmaguncha balans "tirik".</p></div>
+<div class="card"><h3>Balans qanday yig'iladi</h3><p>Barcha mijoz hisoblarining qoldiqlari birinchi 5 raqam bo'yicha guruhlanadi, shu bilan balans hisoblari, keyin sinflar bo'yicha bank balansi chiqadi. Aktivlar yig'indisi majburiyat va kapital yig'indisiga teng bo'lmasa, bu xato belgisi.</p></div>
+<div class="card"><h3>RegTech bilan bog'liqligi</h3><p>MBga yuboriladigan kredit, depozit, hisob ma'lumotlarining aksariyati aynan shu hisoblar va provodkalardan olinadi. Masalan, kredit qoldig'i bu kredit hisobining saldosi, hisoblangan foiz bu 16309 tipidagi hisob saldosi. Balansni tushunsangiz, hisobot maydonlari qayerdan kelishini topish osonlashadi.</p></div>
+</div>
+</div></section>
+
+<section id="savol" class="band"><div class="w">
+<h2>O'zingizni tekshiring</h2>
+<p>Avval o'zingiz javob bering, keyin oching.</p>
+<div id="qs"></div>
+</div></section>
+
+<footer><div class="w">
+<h2>Keyingi dars</h2>
+<p><b>2-dars: kredit hayoti boshidan oxirigacha.</b> Ariza, ta'minot, kredit berish provodkasi, foiz hisoblash, grafik, muddati o'tgan qarz, zaxira va hisobdan chiqarish. Bularning har biri qaysi hisoblarda aks etishini ko'ramiz.</p>
+<p class="mut small">Bank ishi asoslari kursi · 1-dars · 14.12.2026</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=v=>(Math.round(v*10)/10).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+/* bars */
+const bars=[["Foiz daromadi",250,""],["Foiz xarajati",-170,"neg"],["Sof foiz daromadi",80,""],["Komissiya daromadi",40,""],["Maosh, ofis, IT",-50,"neg"],["Zaxira (rezerv)",-20,"neg"],["Soliq",-10,"neg"],["Sof foyda",40,"key"]];
+$('bars').innerHTML=bars.map(([n,v,c])=>`<div class="r"><span>${n}</span><div class="t"><div class="f ${c}" style="width:${Math.abs(v)/250*100}%"></div></div><span class="v">${v>0?'+':'−'}${Math.abs(v)}</span></div>`).join('');
+
+/* chart of accounts */
+const A={
+"10101":["Kassa (naqd pul)","A"],
+"10301":["MBdagi vakillik hisobi","A"],
+"12501":["Jismoniy shaxslarga qisqa muddatli kreditlar","A"],
+"16309":["Kreditlar bo'yicha hisoblangan foiz (olinadigan)","A"],
+"20206":["Jismoniy shaxslar talab qilib olinguncha depozitlari","P"],
+"22402":["Depozitlar bo'yicha hisoblangan foiz (to'lanadigan)","P"],
+"30318":["Ustav kapitali (oddiy aksiyalar)","C"],
+"42000":["Jismoniy shaxslarga kreditlar bo'yicha foiz daromadi","I"],
+"45900":["Boshqa foizsiz daromadlar (komissiya)","I"],
+"50100":["Talab qilib olinguncha depozitlar bo'yicha foiz xarajati","E"]};
+const cls={A:"1 Aktiv",P:"2 Majburiyat",C:"3 Kapital",I:"4 Daromad",E:"5 Xarajat"};
+$('coa').innerHTML=Object.entries(A).map(([k,[n,t]])=>`<tr><td><code>${k}</code></td><td>${n}</td><td>${cls[t]}</td></tr>`).join('');
+
+/* operations */
+const ops=[
+{t:"Aksiyadorlar bankka 100 mln so'm naqd kapital kiritdi",d:"10101",k:"30318",s:100,w:"Kassada pul paydo bo'ldi (aktiv oshdi). Bu pul egalariniki, shuning uchun manbasi kapital."},
+{t:"Bank 80 mln naqd pulni MBdagi vakillik hisobiga topshirdi",d:"10301",k:"10101",s:80,w:"Ikkala hisob ham aktiv. Pul bir cho'ntakdan ikkinchisiga o'tdi, balans jami o'zgarmadi."},
+{t:"Aziz aka 50 mln so'm naqd pulni o'z hisob raqamiga qo'ydi",d:"10101",k:"20206",s:50,w:"Kassa oshdi, bank Azizga 50 mln qarzdor bo'ldi. Aktiv va majburiyat birga o'sdi."},
+{t:"Bank Aziz akaga 60 mln kredit berdi, pul uning hisobiga tushdi",d:"12501",k:"20206",s:60,w:"Qiziq joyi: kredit berilganda naqd pul kamaymadi. Bank yangi aktiv (kredit) va yangi majburiyat (Aziz hisobidagi pul) yaratdi."},
+{t:"Oy oxiri: kredit bo'yicha 1,2 mln foiz hisoblandi",d:"16309",k:"42000",s:1.2,w:"Foiz hali to'lanmagan, lekin bank uni olishga haqli. Aktiv oshdi, qarshisida daromad, ya'ni foyda (kapital) oshdi."},
+{t:"Oy oxiri: depozit bo'yicha 0,4 mln foiz hisoblandi",d:"50100",k:"22402",s:0.4,w:"Bank Azizga foiz qarzdor bo'ldi (majburiyat oshdi). Qarshisida xarajat, foyda kamaydi."},
+{t:"Aziz aka hisobidan 20 mln so'm naqd yechib oldi",d:"20206",k:"10101",s:20,w:"Bankning Azizga qarzi kamaydi va kassadagi pul kamaydi. Ikkala tomon birga kichraydi."},
+{t:"Naqd yechish uchun 1% komissiya (0,2 mln) olindi",d:"20206",k:"45900",s:0.2,w:"Komissiya Aziz hisobidan yechildi (majburiyat kamaydi), bankda daromad paydo bo'ldi."}];
+
+let step=0;
+const state=()=>{const b={};for(const k in A)b[k]=0;for(let i=0;i<step;i++){const o=ops[i];
+ const sign=(acc,side)=>{const t=A[acc][1];const debInc=(t==="A"||t==="E");return side==="d"?(debInc?1:-1):(debInc?-1:1)};
+ b[o.d]+=sign(o.d,"d")*o.s;b[o.k]+=sign(o.k,"k")*o.s;}return b};
+
+const render=()=>{
+ const b=state();const cur=step>0?ops[step-1]:null;const ch=cur?[cur.d,cur.k]:[];
+ const row=(k,v,label)=>`<div class="row${ch.includes(k)?' ch':''}"><span>${k?'<code>'+k+'</code> ':''}${label}</span><span>${fmt(v)}</span></div>`;
+ const list=t=>Object.keys(A).filter(k=>A[k][1]===t&&Math.abs(b[k])>1e-9).map(k=>row(k,b[k],A[k][0])).join('')||'<div class="row mut"><span>hozircha bo\'sh</span><span></span></div>';
+ const sum=t=>Object.keys(A).filter(k=>A[k][1]===t).reduce((s,k)=>s+b[k],0);
+ const inc=sum("I"),exp=sum("E"),profit=inc-exp;
+ const aT=sum("A"),pT=sum("P"),cT=sum("C")+profit;
+ const plCh=ch.some(k=>"IE".includes(A[k][1]));
+ $('bal').innerHTML=`<div><h4>Aktivlar</h4>${list("A")}<div class="row tot"><span>Jami aktivlar</span><span>${fmt(aT)}</span></div></div>
+ <div><h4>Majburiyatlar</h4>${list("P")}<div class="row tot"><span>Jami majburiyatlar</span><span>${fmt(pT)}</span></div>
+ <h4 style="margin-top:14px">Kapital</h4>${list("C")}<div class="row${plCh?' ch':''}"><span>Joriy foyda (daromad ${fmt(inc)} − xarajat ${fmt(exp)})</span><span>${fmt(profit)}</span></div>
+ <div class="row tot"><span>Jami kapital</span><span>${fmt(cT)}</span></div></div>`;
+ $('ok').innerHTML=`<b>Aktivlar ${fmt(aT)} = Majburiyatlar ${fmt(pT)} + Kapital ${fmt(cT)}</b> ${Math.abs(aT-pT-cT)<1e-9?'· tenglik saqlandi':'· XATO'}`;
+ $('op').innerHTML=cur?`<div class="no">Operatsiya ${step} / ${ops.length}</div><h3>${cur.t}</h3>
+ <div class="prov"><span class="k">Dt</span><span><code>${cur.d}</code> ${A[cur.d][0]}</span><span class="s">${fmt(cur.s)}</span>
+ <span class="k">Kt</span><span><code>${cur.k}</code> ${A[cur.k][0]}</span><span class="s">${fmt(cur.s)}</span></div><p>${cur.w}</p>`
+ :`<div class="no">Boshlanish</div><h3>Bank hali bo'sh</h3><p>Hech qanday pul yo'q, balans nolga teng. "Keyingi operatsiya" tugmasini bosing yoki klaviaturada o'ng strelkani bosing.</p>`;
+ $('jr').innerHTML=ops.slice(0,step).map((o,i)=>`<tr><td>${i+1}</td><td>${o.t}</td><td><code>${o.d}</code></td><td><code>${o.k}</code></td><td class="n">${fmt(o.s)}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Provodkalar jurnali hozircha bo\'sh</td></tr>';
+ $('prev').disabled=step===0;$('next').disabled=step===ops.length;
+};
+$('next').addEventListener('click',()=>{if(step<ops.length){step++;render()}});
+$('prev').addEventListener('click',()=>{if(step>0){step--;render()}});
+$('reset').addEventListener('click',()=>{step=0;render()});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const r=$('sim').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+
+/* questions */
+const qs=[
+["Mijozga berilgan kredit bank balansining qaysi tomonida turadi va nega?","Aktivda. Bu pul bankka qaytib kelishi va foiz olib kelishi kerak, ya'ni bank uchun mulk (talab huquqi)."],
+["Mijozning hisob raqamidagi 5 mln so'm bank uchun nima: aktivmi yoki majburiyatmi?","Majburiyat. Bank bu pulni mijoz so'raganda qaytarishga majbur. Shuning uchun 2-sinf hisoblarda (masalan 20206) turadi."],
+["Bank 30 mln naqd pulni MBdagi vakillik hisobiga topshirsa, balans jami o'zgaradimi?","Yo'q. Dt 10301, Kt 10101: ikkala hisob ham aktiv, biri oshadi, biri kamayadi. Jami aktivlar o'zgarmaydi."],
+["Depozit bo'yicha foiz hisoblandi. Provodkani yozing.","Dt 50100 (foiz xarajati), Kt 22402 (hisoblangan foiz, to'lanadigan). Xarajat oshdi, majburiyat oshdi, foyda kamaydi."],
+["Hisob raqami 20206 840 ... bilan boshlansa, bu qanday hisob?","Jismoniy shaxsning talab qilib olinguncha depozit hisobi, AQSh dollarida (840). Bank uchun majburiyat."],
+["Nega bank kredit berganda kassadagi naqd pul kamaymasligi mumkin?","Chunki kredit puli mijozning shu bankdagi hisobiga tushadi: Dt kredit hisobi (aktiv), Kt mijoz hisobi (majburiyat). Naqd pul faqat mijoz uni yechib olganda kamayadi."],
+["Bankning 250 mlrd foiz daromadi bor, lekin sof foydasi atigi 40 mlrd. Pul qayerga ketdi?","Depozitlarga to'langan foiz, maosh va ofis xarajatlari, yomon kreditlar uchun zaxira va soliq. Komissiya daromadi esa foydani biroz oshiradi."]];
+$('qs').innerHTML=qs.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

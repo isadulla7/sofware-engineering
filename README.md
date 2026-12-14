@@ -27,6 +27,7 @@ assets/evo.js         texnologiya bosqichlari ko'rsatkichi
 1-poydevor/           har bir yo'nalish o'z papkasida, har bir dars alohida fayl
 android-suhbat/       Android suhbati uchun tezlashtirilgan bo'lim
 plsql-suhbat/         Oracle PL/SQL suhbati uchun tezlashtirilgan bo'lim
+bank-asoslari/        bank ishi asoslari: balans, debet va kredit, mahsulotlar, risk
 arxiv/                yangi formatga o'tishdan oldingi sahifalar
 ```
 
