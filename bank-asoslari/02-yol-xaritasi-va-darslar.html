@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bank ishi asoslari: yo'l xaritasi va darslar</title>
-<meta name="claude:search" content="O'zbek tilidagi bank ishi kursi bitta sahifada: istalgan bank hisobotini (MB, RegTech, 980) qura olish uchun 6 bosqichli yo'l xaritasi. Buxgalteriya va hisoblar rejasi, kredit, depozit, karta, valyuta, kafillik va derivativ provodkalari, iABS ma'lumot modeli, risk va MB talablari, RegTech modeli va DQ, moliyaviy tahlil, bank misollarida chuqur Oracle SQL va sverka odatlari. Sxemalar, simulyatorlar, kalkulyatorlar, xulosa, lug'at va testlar bor.">
+<meta name="claude:search" content="O'zbek tilidagi bank ishi kursi bitta sahifada: istalgan bank hisobotini (MB, RegTech, 980) qura olish uchun 7 bosqichli yo'l xaritasi. Buxgalteriya va hisoblar rejasi, kredit, depozit, karta, valyuta, kafillik va derivativ provodkalari, iABS ma'lumot modeli, risk va MB talablari, RegTech modeli va DQ, moliyaviy tahlil, bank misollarida chuqur Oracle SQL va sverka odatlari. Sxemalar, simulyatorlar, kalkulyatorlar, xulosa, lug'at va testlar bor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -191,7 +191,7 @@ pre.sql{background:var(--con2);border:1px solid var(--line);padding:14px 16px;fo
 
 <header class="top"><div class="w">
 <nav class="scroll" aria-label="Bosqichlar">
-<a href="#xarita">Yo'l xaritasi</a><a href="#b1">1. Buxgalteriya</a><a href="#b2">2. Bank mahsulotlari</a><a href="#b3">3. iABS modeli</a><a href="#b4">4. MB talablari</a><a href="#b5">5. Chuqur SQL</a><a href="#b6">6. Tekshirish</a><a href="#oxir">Kurs yakuni</a>
+<a href="#xarita">Yo'l xaritasi</a><a href="#b1">1. Buxgalteriya</a><a href="#b2">2. Bank mahsulotlari</a><a href="#b3">3. iABS modeli</a><a href="#b4">4. MB talablari</a><a href="#b5">5. Chuqur SQL</a><a href="#b6">6. Tekshirish</a><a href="#b7">7. 980 amaliyoti</a><a href="#oxir">Kurs yakuni</a>
 </nav>
 </div></header>
 
@@ -199,18 +199,18 @@ pre.sql{background:var(--con2);border:1px solid var(--line);padding:14px 16px;fo
 <div class="hero">
 <div>
 <p class="mut small">Bank ishi asoslari · to'liq kurs · bitta sahifada</p>
-<h1>Istalgan bank hisobotini o'zingiz qura olishingiz uchun 6 bosqichli yo'l</h1>
-<p>Bank hisoboti, u MBga ketadigan 980 shaklimi, RegTech faylimi yoki rahbariyat uchun jadvalmi, doim bitta savolga javob beradi: <b>bankda qancha pul, kimda, qaysi holatda va qaysi kunga</b>. Bu savolga to'g'ri javob berish uchun olti narsani bilish kerak. Har biri oldingisiga tayanadi, shuning uchun ularni pastdan yuqoriga, poydevordan tomga qarab o'rganamiz.</p>
+<h1>Istalgan bank hisobotini o'zingiz qura olishingiz uchun 7 bosqichli yo'l</h1>
+<p>Bank hisoboti, u MBga ketadigan 980 shaklimi, RegTech faylimi yoki rahbariyat uchun jadvalmi, doim bitta savolga javob beradi: <b>bankda qancha pul, kimda, qaysi holatda va qaysi kunga</b>. Bu savolga to'g'ri javob berish uchun olti narsani bilish kerak, yettinchi bosqichda esa ularni MBning 980 jadvallarida birga qo'llaymiz. Har biri oldingisiga tayanadi, shuning uchun ularni pastdan yuqoriga, poydevordan tomga qarab o'rganamiz.</p>
 <p class="mut small">Har bir dars bir xil tartibda: avval bu nima, qayerda ishlatiladi va maqsad; keyin narsa qanday paydo bo'lgani (tarix, sabab-oqibat); keyin sxema, provodka va o'zingiz bosib ko'radigan misol; oxirida xulosa, atamalar lug'ati va test.</p>
 </div>
 </div>
 </div>
 
 <section id="xarita" class="band"><div class="w">
-<h2>Yo'l xaritasi: olti bosqich va ular qanday bog'langan</h2>
-<p>Uyni tasavvur qiling. Buxgalteriya bu poydevor: usiz hech narsa turmaydi. Bank mahsulotlari bu xonalar: har biri poydevorga o'z yo'li bilan tayanadi. iABS bu uyning chizmasi: qaysi narsa qayerda saqlanadi. MB talablari bu qurilish normalari: tayyor uy qanday bo'lishi shart. SQL bu asbob: chizmadan kerakli narsani olib chiqasiz. Tekshirish odatlari bu topshirishdan oldingi qabul: hammasi joyidami.</p>
+<h2>Yo'l xaritasi: yetti bosqich va ular qanday bog'langan</h2>
+<p>Uyni tasavvur qiling. Buxgalteriya bu poydevor: usiz hech narsa turmaydi. Bank mahsulotlari bu xonalar: har biri poydevorga o'z yo'li bilan tayanadi. iABS bu uyning chizmasi: qaysi narsa qayerda saqlanadi. MB talablari bu qurilish normalari: tayyor uy qanday bo'lishi shart. SQL bu asbob: chizmadan kerakli narsani olib chiqasiz. Tekshirish odatlari bu topshirishdan oldingi qabul: hammasi joyidami. 980 amaliyoti esa birinchi uyni boshidan oxirigacha o'zingiz qurib ko'rish.</p>
 
-<svg class="d" viewBox="0 0 1000 470" role="img" aria-label="Olti bosqichli yo'l xaritasi: buxgalteriya poydevor, ustida bank mahsulotlari, iABS ma'lumot modeli, MB talablari; SQL va tekshirish odatlari hisobotga olib boradi">
+<svg class="d" viewBox="0 0 1000 470" role="img" aria-label="Yetti bosqichli yo'l xaritasi: buxgalteriya poydevor, ustida bank mahsulotlari, iABS ma'lumot modeli, MB talablari; SQL va tekshirish odatlari hisobotga olib boradi">
 <defs><marker id="ar0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
 <g style="color:var(--ink)">
 <rect class="yl" x="30" y="380" width="640" height="70"/>
@@ -247,9 +247,14 @@ pre.sql{background:var(--con2);border:1px solid var(--line);padding:14px 16px;fo
 <path class="ln" d="M970 330 H990 V80 H972" marker-end="url(#ar0)"/>
 <text class="xs" x="700" y="190">ma'lumot</text>
 <text class="xs" x="682" y="78">talab</text>
+<rect class="bx" x="740" y="392" width="230" height="66"/>
+<text class="t" x="855" y="420" text-anchor="middle">7. 980 amaliyoti</text>
+<text class="s" x="855" y="442" text-anchor="middle">hammasi bitta jadvalda</text>
+<path class="ln dash" d="M672 415 H738" marker-end="url(#ar0)"/>
+<text class="xs" x="686" y="408">amalda</text>
 </g>
 </svg>
-<p class="mut small">Chap ustun: bilim qatlamlari, pastdan yuqoriga. O'ng ustun: shu bilimni qo'llash. 1–3-bosqich "bankda nima bor" degan savolga, 4-bosqich "MB nimani so'raydi" degan savolga javob beradi. Hisobot ikkalasining kesishmasida: SQL bilan iABSdan olinadi, MB talabiga moslanadi va topshirishdan oldin tekshiriladi.</p>
+<p class="mut small">Chap ustun: bilim qatlamlari, pastdan yuqoriga. O'ng ustun: shu bilimni qo'llash. 1–3-bosqich "bankda nima bor" degan savolga, 4-bosqich "MB nimani so'raydi" degan savolga javob beradi. Hisobot ikkalasining kesishmasida: SQL bilan iABSdan olinadi, MB talabiga moslanadi va topshirishdan oldin tekshiriladi. 7-bosqichda butun yo'l 980 jadvallari misolida bir marta to'liq bosib o'tiladi.</p>
 
 <div class="rm">
 <a href="#b1"><span class="n">1</span><b>Buxgalteriya va hisoblar rejasi</b><small>Bank har bir so'mni qanday yozadi. Usiz hisobotdagi raqam nimani bildirishini tushunib bo'lmaydi.</small><span class="ls">1.1 Bank qanday ishlaydi · 1.2 Hisoblar rejasi chuqur</span></a>
@@ -258,6 +263,7 @@ pre.sql{background:var(--con2);border:1px solid var(--line);padding:14px 16px;fo
 <a href="#b4"><span class="n">4</span><b>MB talablari</b><small>Regulyator nimani, qaysi kodda, qaysi qoida bilan so'raydi va nega.</small><span class="ls">4.1 Risk va kapital · 4.2 RegTech, 980, SPR, DQ · 4.3 Moliyaviy tahlil</span></a>
 <a href="#b5"><span class="n">5</span><b>Bank misollarida chuqur SQL</b><small>Sanadagi qoldiq, kunlik o'zgarish, valyuta kesimi, katta jadvallarda tezlik.</small><span class="ls">5.1 Oyna funksiyalari, sana mantig'i, unumdorlik</span></a>
 <a href="#b6"><span class="n">6</span><b>Tekshirish odatlari</b><small>Hisobotni balans bilan solishtirish, o'tgan davr bilan taqqoslash, bo'sh maydonlarni sanash.</small><span class="ls">6.1 Sverka va sifat nazorati</span></a>
+<a href="#b7"><span class="n">7</span><b>980 jadvallari amalda</b><small>Istalgan 980 jadvalini qurish uchun nima bilish kerak va ikkita ishlangan misol: foyda-zarar va foiz tahlili.</small><span class="ls">7.1 Umumiy bilimlar · 7.2 3-jadval · 7.3 4-jadval</span></a>
 </div>
 
 <h3>Mavjud reja yangi xaritaga qanday tushdi</h3>
@@ -270,6 +276,7 @@ pre.sql{background:var(--con2);border:1px solid var(--line);padding:14px 16px;fo
 <tr><td>5. Risk va tartibga solish</td><td>4.1</td><td>4.2 dars: RegTech modeli, 980 prudensial hisobotlar, SPR kodlari, DQ</td></tr>
 <tr><td>6. Moliyaviy tahlil</td><td>4.3</td><td>MB ko'rsatkichlari bilan birga</td></tr>
 <tr><td>(yo'q edi)</td><td>5- va 6-bosqich</td><td>Chuqur SQL va tekshirish odatlari butunlay yangi</td></tr>
+<tr><td>(yo'q edi)</td><td>7-bosqich</td><td>980 jadvallari amalda: umumiy bilimlar, 3- va 4-jadval ishlangan misol sifatida</td></tr>
 </tbody></table></div>
 <div class="note"><b>Qanday o'qish kerak.</b> Tartib bilan, bir kunda bir dars. 1- va 2-bosqichni tushunmasdan 4-bosqichga o'tmang: MB talablaridagi har bir maydon aslida 2-bosqichdagi biror provodkaning natijasi. 5- va 6-bosqichni esa har kuni ishda qo'llang: ular o'qib emas, qilib o'rganiladi.</div>
 </div></section>
@@ -1867,9 +1874,507 @@ SELECT s.hisob_id, s.sana,
 <div class="quiz" id="q61"></div>
 </div></section>
 
+
+<!-- ============ 7-BOSQICH ============ -->
+<div class="stage" id="b7"><div class="w">
+<p class="no">7-bosqich</p>
+<h2>980 jadvallari amalda: istalgan jadvalni o'zingiz qurish</h2>
+<p>Oldingi olti bosqich alohida bilimlar edi. Bu bosqichda ularni bitta ishga yig'amiz: MBning 980 to'plamidagi jadvalni noldan qurish. Avval har qanday 980 jadvali uchun umumiy bilimlar, keyin ikkita ishlangan misol: 3-jadval (foyda va zarar) va 4-jadval (foiz daromadi va xarajatlari tahlili).</p>
+<div class="why">
+<div><b>Nima uchun kerak</b>980 jadvallari bir-biriga o'xshaydi: qator = hisob kodlari, ustun = summa yoki muddat. Bitta jadvalni tushunib qursangiz, qolganlari shu qolipning o'zgargan ko'rinishi bo'ladi.</div>
+<div><b>Qanday ulanadi</b>1-bosqichdan hisoblar rejasi va 4-5-sinflar, 2-bosqichdan mahsulot hisoblari, 3-bosqichdan manba jadvallar, 4.2-darsdan yo'riqnoma o'qish, 5-bosqichdan oyna funksiyalari, 6-bosqichdan sverka.</div>
+<div><b>Darslar</b>7.1 Har qanday 980 jadvali uchun nima bilish kerak · 7.2 3-jadval: foyda va zarar · 7.3 4-jadval: foiz tahlili</div>
+</div>
+</div></div>
+
+<div class="lhead" id="d71"><div class="w">
+<p class="no">7.1-dars</p>
+<h2>Har qanday 980 jadvalini qurish uchun nimalarni bilish kerak</h2>
+<p>980 jadvalini birinchi marta ochgan odam ko'p qatorli, kodlarga to'la shaklni ko'radi va qayerdan boshlashni bilmaydi. Aslida har bir jadval bir nechta oddiy savolga javob beradi. Bu darsda o'sha savollarni, jadval turlarini va barcha jadvallar uchun umumiy ish tartibini beramiz.</p>
+<div class="intro">
+<div><b>Bu nima</b>980: MBga har oy topshiriladigan prudensial hisobot shakllari to'plami. Har shakl (jadval) bankning bir tomonini ko'rsatadi: balans, foyda va zarar, foizlar, kapital, aktivlar va majburiyatlar muddati.</div>
+<div><b>Qayerda ishlatiladi</b>MB bankning barqarorligini shu jadvallardan kuzatadi. Bank ichida esa rahbariyat, risk va moliya bo'limlari o'sha raqamlarga tayanadi.</div>
+<div><b>Maqsad</b>Yangi 980 jadvali berilganda uning turini aniqlash, yo'riqnomasini SQL tiliga o'girish, manbani topish va natijani etalon bilan tekshira olish.</div>
+</div>
+</div></div>
+
+<section><div class="w">
+<h3>Qanday paydo bo'ldi</h3>
+<div class="hist">
+<div><b>1. Qog'oz hisobotlar</b>Banklar MBga balansni va foyda-zarar hisobotini qog'ozda, buxgalter qo'lda to'ldirgan shaklda topshirardi.<span class="why"> Natija: raqam ortida qaysi hisoblar turgani faqat buxgalterning boshida edi, tekshirish qiyin edi.</span></div>
+<div><b>2. Har qatorga hisob kodlari yozildi</b>MB har bir qator uchun aniq balans kodlarini yo'riqnomada ko'rsata boshladi: "1a-qator: 402 guruhidagi hisoblar" kabi.<span class="why"> Natija: har bank bir xil qoidada to'ldiradi, MB banklarni bir-biri bilan solishtira oladi.</span></div>
+<div><b>3. Tizimdan avtomatik yig'ish</b>Hisoblar soni o'n minglab bo'lgach, qo'lda to'ldirish imkonsiz bo'ldi. Jadvallar bank tizimidan SQL bilan yig'iladigan bo'ldi.<span class="why"> Natija: endi yo'riqnomadagi har jumla aslida SQL sharti. Uni to'g'ri o'girish ma'lumot muhandisining ishi.</span></div>
+<div><b>4. Ma'lumotlar ombori va etalon</b>Bank ichida hisobotlar endi ombor (masalan, lakehouse) dan quriladi, eski usulda tayyorlangan natija esa "etalon" bo'lib qoladi.<span class="why"> Natija: yangi so'rov to'g'riligini etalon bilan kunma-kun solishtirib isbotlaysiz. Farq chiqsa, kim haqligini hisobma-hisob tekshirasiz.</span></div>
+</div>
+
+<h3>Har qanday jadvalga beshta savol</h3>
+<p>Yangi jadval qo'lingizga tushdi deylik. SQL yozishdan oldin yo'riqnomadan shu beshta savolga javob toping. Javob topilmagan savol keyin xato bo'lib chiqadi.</p>
+<div class="g3">
+<div class="card"><h3>1. Qaysi sanaga?</h3><p>Oyning oxirgi kunidagi holatmi (qoldiq) yoki yil boshidan shu kungacha bo'lgan yig'indimi (aylanma)? Bu jadval turini belgilaydi.</p></div>
+<div class="card"><h3>2. Qator nimadan iborat?</h3><p>Har qatorga qaysi balans kodlari kiradi, qaysi qator boshqa qatorlarning yig'indisi, qaysi biri "boshqa" (qolganlari).</p></div>
+<div class="card"><h3>3. Ustun nimani bo'ladi?</h3><p>Faqat jami summami, yoki so'm va valyuta, yoki muddat savatchalari, yoki mijoz turi bo'yicha bo'linadimi.</p></div>
+<div class="card"><h3>4. Qaysi birlikda?</h3><p>Odatda ming so'm, butun songa yaxlitlangan. Manbada summa ko'pincha tiyinda turadi.</p></div>
+<div class="card"><h3>5. Qanday tekshiriladi?</h3><p>Qaysi qator boshqa jadval bilan teng bo'lishi kerak (masalan, balans jami 1-jadval bilan) va etalon bormi.</p></div>
+</div>
+
+<h3>980 jadvallarining uch turi</h3>
+<p>Jadvallar ko'p, lekin ular faqat uch xil qolipda quriladi. Turini bilsangiz, so'rovning yarmi tayyor.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Turi</th><th>Savol</th><th>Qaysi hisoblar</th><th>Misol jadvallar</th><th>So'rovning yuragi</th></tr></thead><tbody>
+<tr><td><b>Holat (qoldiq)</b></td><td>Hisobot sanasida bankda qancha bor?</td><td>1-, 2-, 3-sinf (aktiv, majburiyat, kapital), 9-sinf balansdan tashqari</td><td>1-jadval balans, 5-jadval kapital</td><td>Sanadagi qoldiq: har hisob uchun shu kungacha bo'lgan oxirgi qoldiq (5.1-dars)</td></tr>
+<tr><td><b>Holat + muddat</b></td><td>Bu pul qachon qaytadi yoki qachon ketadi?</td><td>1-sinf (17-jadval), 2-sinf (18-jadval)</td><td>17-jadval aktivlar, 18-jadval majburiyatlar</td><td>Qoldiq + shartnoma tugash sanasi yoki to'lov grafigi, so'ng muddat savatchasi</td></tr>
+<tr><td><b>Oqim (aylanma)</b></td><td>Yil boshidan beri qancha topdi va sarfladi?</td><td>4-sinf daromad, 5-sinf xarajat</td><td>3-jadval foyda va zarar, 4-jadval foiz tahlili</td><td>Kunlik summalar va ularning yil boshidan yig'indisi (YTD), keyin ishora</td></tr>
+</tbody></table></div>
+<p>Har uch turda ham ba'zi qatorlar qo'shimcha <b>bo'linadi</b>: mijoz turi (jismoniy shaxs, YaTT, xususiy korxona, davlat), valyuta yoki reyting bo'yicha. Bunday bo'linish uchun faqat balans kodi yetmaydi, hisobni mijozga yoki shartnomaga ulash kerak.</p>
+</div></section>
+
+<section><div class="w">
+<h3>Yo'riqnomani SQL tiliga o'girish</h3>
+<p>Yo'riqnomadagi har bir jumla bitta shartga aylanadi. Quyidagi jadval eng ko'p uchraydigan iboralarni beradi. Ular 4.2-darsdagi tamoyillarning amaliy ko'rinishi.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Yo'riqnomada</th><th>Ma'nosi</th><th>SQL da</th></tr></thead><tbody>
+<tr><td>"402 balans hisobvaraqlari" yoki "40200"</td><td>Oxiri 00 bo'lgan kod butun guruh: 402 bilan boshlanadigan hamma hisoblar</td><td><code>SUBSTR(kod,1,3) = '402'</code></td></tr>
+<tr><td>"56802, 56803, 56814"</td><td>Aniq ro'yxat: faqat shu kodlar</td><td><code>SUBSTR(kod,1,5) IN ('56802','56803','56814')</code></td></tr>
+<tr><td>"457 va 458"</td><td>Ikki guruh bitta qatorga</td><td><code>SUBSTR(kod,1,3) IN ('457','458')</code></td></tr>
+<tr><td>"1a dan 1i gacha qatorlar yig'indisi"</td><td>Ota qator: hisobdan emas, bola qatorlardan</td><td>Alohida hisoblanadi, qatorlar tayyor bo'lgandan keyin</td></tr>
+<tr><td>"Boshqa ... (yuqorida ko'rsatilmagan)"</td><td>Guruhdagi qolgan hamma hisoblar</td><td><code>CASE</code> ichida guruhning eng oxirgi sharti</td></tr>
+<tr><td>"... ning tegishli qismi" yoki "qisman"</td><td>Kod yetmaydi, qo'shimcha belgi kerak: mijoz turi, reyting, shartnoma</td><td>Hisob → shartnoma → mijoz <code>JOIN</code></td></tr>
+<tr><td>"3 = 1 − 2"</td><td>Formula qatori</td><td>Jami qatorlar bilan birga, oxirida</td></tr>
+</tbody></table></div>
+<div class="note"><b>Nega SUBSTR(kod,1,5)?</b> Manbada hisob kodi ko'pincha 5 xonadan uzun saqlanadi: 20 xonali hisob raqami yoki 5 xonali kod va qo'shimcha raqamlar. Yo'riqnoma esa 5 xonali kod bilan gapiradi. Shuning uchun moslashdan oldin kodning birinchi 5 raqamini olamiz va hamma shartlarni shu 5 raqamga yozamiz.</div>
+
+<h3>Barcha 980 jadvallari uchun umumiy ish tartibi</h3>
+<p>Tugmalarni bosib, har qadam nima qilishini ko'ring. Sxemada ma'lumot qayerdan qayerga o'tayotgani belgilanadi. Oqim jadvali (3-, 4-jadval) barcha qadamlardan o'tadi. Holat jadvali (1-, 17-, 18-jadval) 2–4-qadamlarda kunlik yig'indi o'rniga sanadagi qoldiqni oladi.</p>
+<div class="flowsteps" id="tbBtns"></div>
+<svg class="d" id="tbSvg" viewBox="0 0 1000 400" role="img" aria-label="980 jadvalini qurish tartibi: yo'riqnoma, manba, kunlik summa, yil boshidan yig'indi yoki qoldiq, ishora, hisobni qatorga moslash, qatorlar va jami, yaxlitlash, etalon bilan sverka">
+<defs><marker id="ar71" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)">
+<rect class="bx" id="tbn0" x="20" y="40" width="180" height="80"/><text class="t" x="110" y="75" text-anchor="middle">Yo'riqnoma</text><text class="s" x="110" y="98" text-anchor="middle">qator = kodlar</text>
+<rect class="bx" id="tbn1" x="240" y="40" width="200" height="80"/><text class="t" x="340" y="75" text-anchor="middle">Manba jadval</text><text class="s" x="340" y="98" text-anchor="middle">provodka yoki qoldiq</text>
+<rect class="bx" id="tbn2" x="480" y="40" width="180" height="80"/><text class="t" x="570" y="75" text-anchor="middle">Kunlik summa</text><text class="s" x="570" y="98" text-anchor="middle">hisob juftligi bo'yicha</text>
+<rect class="bx" id="tbn3" x="700" y="40" width="280" height="80"/><text class="t" x="840" y="75" text-anchor="middle">Yil boshidan yig'indi</text><text class="s" x="840" y="98" text-anchor="middle">yoki sanadagi qoldiq</text>
+<rect class="bx" id="tbn4" x="800" y="280" width="180" height="80"/><text class="t" x="890" y="315" text-anchor="middle">Ishora</text><text class="s" x="890" y="338" text-anchor="middle">sinf bo'yicha</text>
+<rect class="bx" id="tbn5" x="590" y="280" width="180" height="80"/><text class="t" x="680" y="315" text-anchor="middle">Hisob → qator</text><text class="s" x="680" y="338" text-anchor="middle">CASE moslash</text>
+<rect class="bx" id="tbn6" x="380" y="280" width="180" height="80"/><text class="t" x="470" y="315" text-anchor="middle">Qatorlar, jami</text><text class="s" x="470" y="338" text-anchor="middle">formulalar</text>
+<rect class="bx" id="tbn7" x="200" y="280" width="150" height="80"/><text class="t" x="275" y="315" text-anchor="middle">Yaxlitlash</text><text class="s" x="275" y="338" text-anchor="middle">ming so'm</text>
+<rect class="yl" id="tbn8" x="20" y="280" width="150" height="80"/><text class="t on" x="95" y="315" text-anchor="middle">Sverka</text><text class="s on" x="95" y="338" text-anchor="middle">etalon bilan</text>
+<path class="ln" id="tbl0" d="M200 80 H238" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl1" d="M440 80 H478" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl2" d="M660 80 H698" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl3" d="M890 120 V278" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl4" d="M800 320 H772" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl5" d="M590 320 H562" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl6" d="M380 320 H352" marker-end="url(#ar71)"/>
+<path class="ln" id="tbl7" d="M200 320 H172" marker-end="url(#ar71)"/>
+<path class="ln dash" id="tbl8" d="M110 120 V200 H680 V278" marker-end="url(#ar71)"/>
+<text class="xs" x="300" y="192">yo'riqnoma qoidalari moslashga ketadi</text>
+</g>
+</svg>
+<div class="op" id="tbTxt"></div>
+</div></section>
+
+<section><div class="w">
+<h3>Ma'lumot qayerdan olinadi</h3>
+<p>Hamma 980 jadvallari bir xil to'rtta manbaga tayanadi. Qaysi qism qaysi manbadan kelishini bilsangiz, so'rovni tez yozasiz. Bu 3-bosqichdagi iABS modelining qisqa amaliy xulosasi.</p>
+<div class="g2">
+<div class="card"><h3>1. Hisoblar</h3><p>Har hisob bitta qator: 20 xonali raqam, 5 xonali balans kodi (qator shundan aniqlanadi), valyuta, egasi (mijoz kodi). Balans kodi va valyuta ko'pincha 20 xonali raqamning ichida ham bor.</p></div>
+<div class="card"><h3>2. Qoldiq va aylanmalar</h3><p>Holat jadvali uchun sanadagi qoldiq, oqim jadvali uchun kunlik debet va kredit aylanmalari yoki provodkalar. Summalar so'm ekvivalentida, ko'pincha <b>tiyinda</b>: ming so'mga o'tish uchun 100 000 ga bo'linadi.</p></div>
+<div class="card"><h3>3. Mijozlar</h3><p>Mijoz turi: jismoniy shaxs, YaTT, xususiy korxona, davlat tashkiloti va boshqalar. "Mijoz turiga qarab" bo'linadigan qatorlar shu yerdan.</p></div>
+<div class="card"><h3>4. Shartnomalar</h3><p>Kredit va depozit shartnomalari: tugash sanasi, to'lov grafigi, qarz oluvchi. Muddat savatchalari va "qisman" qatorlar shu yerdan.</p></div>
+</div>
+<div class="note"><b>Oddiy qoida.</b> Qator balans kodidan, summa qoldiq yoki aylanmadan, muddat shartnomadan, bo'linish mijoz turidan.</div>
+
+<h3>Boshqa turdagi misol: muddat savatchasi (17- va 18-jadval)</h3>
+<p>Holat + muddat turidagi jadvallarda har hisob qoldig'i "qachon qaytadi" bo'yicha ustunlarga bo'linadi. Hisobot sanasidan shartnoma tugash sanasigacha kunlar sanaladi va oraliqqa solinadi: muddatsiz, 1–7 kun, 8–30, 31–90, 91–180, 181–365, 1–2 yil, 2–3, 3–5, 5–10, 10 yildan ortiq. Sanalarni o'zgartirib ko'ring.</p>
+<div class="calc">
+<div class="form">
+<label>Hisobot sanasi<input id="bkD" type="date" value="2026-12-31"></label>
+<label>Shartnoma tugash sanasi<input id="bkE" type="date" value="2027-02-15"></label>
+<p class="mut small">Tugash sanasi bo'sh yoki hisobot sanasidan oldin bo'lsa, qoldiq "muddatsiz" ustuniga tushadi. Bo'lib-bo'lib to'lanadigan kreditda to'g'riroq usul: har to'lovni o'z savatchasiga qo'yish.</p>
+</div>
+<div class="out"><div class="kpi" id="bkKpi"></div><div class="bars" id="bkBars"></div></div>
+</div>
+
+<h3>Har bir jadval uchun to'rtta tekshiruv</h3>
+<div class="g2">
+<div class="card"><h3>Bolalar = ota</h3><p>Har ota qator bola qatorlarining yig'indisiga teng. Muddatli jadvalda har qatordagi savatchalar yig'indisi "jami" ustuniga teng.</p></div>
+<div class="card"><h3>Boshqa jadval bilan</h3><p>17-jadval jami = 1-jadval aktivlari. 3-jadvaldagi foizli daromad va xarajat = 4-jadvaldagi jami. Bir xil hisoblardan yig'ilgan raqamlar ikki jadvalda farq qilmasligi kerak.</p></div>
+<div class="card"><h3>Hech narsa tushib qolmagan</h3><p>Sinfdagi hamma hisoblar biror qatorga tushdi. CASE ning "else" qismiga tushganlarni alohida chiqarib ko'ring.</p></div>
+<div class="card"><h3>Etalon bilan</h3><p>Bir necha sana bo'yicha har qator etalon bilan solishtiriladi. Farq bo'lsa, qator ichidagi hisoblar bo'yicha qidiriladi (6.1-dars).</p></div>
+</div>
+
+<h3>Bilim xaritasi: nima bilish kerak va qayerda o'rgandingiz</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Bilim</th><th>Nega kerak</th><th>Kursda</th></tr></thead><tbody>
+<tr><td>Hisoblar rejasi, sinflar, 5 xonali kod</td><td>Qatorni hisob kodi belgilaydi. 4-sinf daromad, 5-sinf xarajat</td><td><a href="#b1">1-bosqich</a></td></tr>
+<tr><td>Qoldiq va aylanma farqi</td><td>Holat jadvali qoldiq, oqim jadvali aylanma oladi</td><td><a href="#b1">1-bosqich</a></td></tr>
+<tr><td>Mahsulot provodkalari</td><td>Foiz daromadi qaysi hisobga, qaysi hodisada tushishini bilish; storno nima ekanini tushunish</td><td><a href="#b2">2-bosqich</a></td></tr>
+<tr><td>Hisob, mijoz, shartnoma bog'lanishi</td><td>"Qisman" qatorlar va muddat savatchalari uchun</td><td><a href="#b3">3-bosqich</a></td></tr>
+<tr><td>Yo'riqnomani o'qish, kodlarni moslash</td><td>Har jumlani SQL shartiga aylantirish</td><td><a href="#b4">4-bosqich</a></td></tr>
+<tr><td>Oyna funksiyalari, sana mantig'i</td><td>Yil boshidan yig'indi (SUM OVER), sanadagi qoldiq, kalendar</td><td><a href="#b5">5-bosqich</a></td></tr>
+<tr><td>Sverka va DQ</td><td>Natijani etalon va boshqa jadvallar bilan isbotlash</td><td><a href="#b6">6-bosqich</a></td></tr>
+</tbody></table></div>
+
+<h3>Ishni boshlashdan oldin kimdan nimani so'rash kerak</h3>
+<p>Yo'riqnoma hamma narsani aytmaydi. Ba'zi qarorlar bankning metodologi yoki etalonni tayyorlagan odam boshida turadi. Bularni boshida so'rasangiz, keyin kunlab farq qidirmaysiz.</p>
+<ul>
+<li>Etalon qaysi sanalar uchun bor va qaysi biri ishonchli? Biror ustun biror sanada "muzlatib" qo'yilmaganmi?</li>
+<li>Bitta kod ikki qatorga bo'linadigan joylarda (masalan, hisob raqamining oxiriga qarab) qanday qoida ishlatilgan?</li>
+<li>"Qisman" qatorlar uchun mijoz turini qayerdan olgan: hisob egasidan, kredit shartnomasidan yoki boshqa ma'lumotnomadan?</li>
+<li>Storno (xatoni qaytarish) provodkalari qanday hisobga olinadi?</li>
+<li>Bir xarajat hisobidan boshqasiga o'tkazmalar chiqarib tashlanadimi?</li>
+<li>Yaxlitlash qayerda: har hisobdami, har qatordami?</li>
+</ul>
+
+<div class="sum">
+<h3>7.1-dars xulosalari</h3>
+<ol>
+<li>980 jadvallari uch turda: holat (qoldiq), holat + muddat, oqim (yil boshidan aylanma).</li>
+<li>Har qator = yo'riqnomadagi balans kodlari ro'yxati. Har jumla bitta SQL sharti.</li>
+<li>Kod 5 xonaga qisqartirib solishtiriladi: SUBSTR(kod,1,5).</li>
+<li>Ota qatorlar va formula qatorlari hisobdan emas, tayyor qatorlardan yig'iladi.</li>
+<li>"Qisman" yoki "tegishli qismi" degan joyda kod yetmaydi: mijoz yoki shartnoma kerak.</li>
+<li>Manba to'rtta: hisob, qoldiq yoki aylanma, mijoz, shartnoma.</li>
+<li>Har jadval bolalar = ota, boshqa jadval bilan tenglik, "else" bo'shligi va etalon bilan tekshiriladi.</li>
+<li>Yo'riqnomada yo'q qarorlarni boshida etalon muallifidan so'rang.</li>
+</ol>
+<h3>Atamalar lug'ati</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Atama</th><th>Oddiy tilda</th></tr></thead><tbody>
+<tr><td>980 jadvali</td><td>MBga topshiriladigan prudensial hisobot shakli</td></tr>
+<tr><td>Yo'riqnoma</td><td>Har qator qanday to'ldirilishini aytadigan hujjat</td></tr>
+<tr><td>Holat jadvali</td><td>Sanadagi qoldiqdan quriladigan jadval</td></tr>
+<tr><td>Oqim jadvali</td><td>Davr davomidagi aylanmadan quriladigan jadval</td></tr>
+<tr><td>YTD</td><td>Yil boshidan shu kungacha bo'lgan yig'indi</td></tr>
+<tr><td>Muddat savatchasi</td><td>Pul qaytadigan yoki ketadigan vaqt oralig'i: 1–7 kun, 8–30 kun va h.k.</td></tr>
+<tr><td>Ota qator</td><td>Bola qatorlar yig'indisidan iborat qator</td></tr>
+<tr><td>Qisman hisob</td><td>Kodi bir nechta qatorga bo'linadigan hisob; bo'lish uchun qo'shimcha belgi kerak</td></tr>
+<tr><td>Etalon</td><td>To'g'ri deb qabul qilingan, eski usulda tayyorlangan natija</td></tr>
+</tbody></table></div>
+</div>
+<h3>Mustahkamlash testi</h3>
+<div class="quiz" id="q71"></div>
+</div></section>
+
+<div class="lhead" id="d72"><div class="w">
+<p class="no">7.2-dars</p>
+<h2>3-jadval: foyda va zarar, boshidan oxirigacha</h2>
+<p>3-jadval bank yil boshidan beri qancha topganini, qancha sarflaganini va oxirida qancha foyda qolganini ko'rsatadi. Bu oqim turidagi jadval. Darsda uning tuzilishini, hisoblarning qatorlarga tushishini va so'rovni qadamma-qadam quramiz. Barcha summalar o'quv uchun to'qilgan.</p>
+<div class="intro">
+<div><b>Bu nima</b>Moliyaviy natijalar hisoboti: foizli daromad va xarajat, zararlar uchun zaxira, foizsiz daromad va xarajat, operatsion xarajatlar, soliq va sof foyda. Manba: 4- va 5-sinf hisoblari.</div>
+<div><b>Qayerda ishlatiladi</b>MB bankning daromadliligini shu jadvaldan ko'radi. Bank ichida ROA, ROE va sof foiz marjasi (4.3-dars) shu raqamlardan hisoblanadi.</div>
+<div><b>Maqsad</b>Jadval zanjirini tushunish, har qator qaysi hisoblardan yig'ilishini bilish va har kun uchun yil boshidan natija beradigan so'rovni o'zingiz yoza olish.</div>
+</div>
+</div></div>
+
+<section><div class="w">
+<h3>Qanday paydo bo'ldi</h3>
+<div class="hist">
+<div><b>1. Foyda va zarar hisobotining kelib chiqishi</b>Savdogarlar yil oxirida daromaddan xarajatni ayirib, qancha qolganini hisoblardi. Banklarda bu bitta qatorda emas, bosqichma-bosqich qilinadi, chunki xarajatlar turlicha.<span class="why"> Natija: jadval yuqoridan pastga zanjir: har bosqichda bir turdagi xarajat ayriladi.</span></div>
+<div><b>2. Foiz bankning asosiy daromadi</b>Bank kreditdan foiz oladi va depozitga foiz to'laydi. Ularning farqi bank biznesining yadrosi.<span class="why"> Natija: jadval foizli daromad va xarajatdan boshlanadi, keyin "sof foizli daromad" chiqadi.</span></div>
+<div><b>3. Zaxiralar alohida qatorga chiqdi</b>Qaytmay qolishi mumkin bo'lgan kreditlar uchun bank oldindan xarajat qiladi (zaxira). Inqirozlarda aynan shu xarajat foydani yeb qo'ygani ko'rindi.<span class="why"> Natija: "zaxiradan keyingi sof foizli daromad" qatori paydo bo'ldi: MB kredit sifati foydaga qanday ta'sir qilishini alohida ko'radi.</span></div>
+<div><b>4. Har kun uchun YTD</b>Hisobot oyda bir topshiriladi, lekin bank ichida natijani har kuni ko'rish kerak bo'ldi.<span class="why"> Natija: so'rov kalendar bo'yicha har kun uchun yil boshidan yig'indi beradi va etalon bilan kunma-kun solishtiriladi.</span></div>
+</div>
+
+<h3>Jadval zanjiri: yuqoridan pastga</h3>
+<p>3-jadvalni pog'onali sharshara deb tasavvur qiling. Yuqorida daromad oqib keladi, har pog'onada bir turdagi xarajat ayriladi, pastda sof foyda qoladi.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Qator</th><th>Nomi</th><th>Qanday hisoblanadi</th></tr></thead><tbody>
+<tr><td>1a–1i</td><td>Foizli daromadlar turlari</td><td>4-sinf hisoblaridan (402, 404, 406/407, 410, 412, 414–447, 448, 449, 450, 451)</td></tr>
+<tr><td><b>1j</b></td><td>Jami foizli daromadlar</td><td>1a + … + 1i</td></tr>
+<tr><td>2a–2d, 2f–2i</td><td>Foizli xarajatlar turlari</td><td>5-sinf hisoblaridan (501, 506/511, 516, 521, 531/541, 543, 542xx, 526, 549)</td></tr>
+<tr><td><b>2e, 2j, 2k</b></td><td>Oraliq jamilar va jami foizli xarajatlar</td><td>2e = 2a…2d; 2j = 2f, 2h, 2i; 2k = hammasi</td></tr>
+<tr><td><b>3</b></td><td>Sof foizli daromad</td><td>1j − 2k</td></tr>
+<tr><td>3a–3d</td><td>Kreditlar bo'yicha zararlar uchun zaxira xarajatlari</td><td>568xx va 577xx ichidan aniq ro'yxatlar</td></tr>
+<tr><td><b>3e</b></td><td>Zaxiradan keyingi sof foizli daromad</td><td>3 − (3a + 3b + 3c + 3d)</td></tr>
+<tr><td>4a–4g, <b>4h</b></td><td>Foizsiz daromadlar va ularning jami</td><td>452, 454, 456, 457/458, 459 guruhlari</td></tr>
+<tr><td>5a–5e, <b>5f</b></td><td>Foizsiz xarajatlar va ularning jami</td><td>551, 553, 556, 557/558, 559</td></tr>
+<tr><td><b>6</b></td><td>Operatsion xarajatlargacha sof daromad</td><td>3e + 4h − 5f</td></tr>
+<tr><td>7a–7k, <b>7l</b></td><td>Operatsion xarajatlar va jami</td><td>561–567 guruhlari</td></tr>
+<tr><td><b>8</b></td><td>Soliqqa qadar foyda</td><td>6 − 7l</td></tr>
+<tr><td>8a</td><td>Foyda solig'i</td><td>569</td></tr>
+<tr><td><b>9, 10</b></td><td>Soliqdan keyingi foyda va sof foyda</td><td>9 = 8 − 8a; 10 = 9 − 9a − 9b (odatda 9a, 9b nol)</td></tr>
+</tbody></table></div>
+<p class="mut small">Qatorlarning to'liq rasmiy nomlari amaldagi yo'riqnomada. Bu yerda ularning ma'nosi berilgan.</p>
+
+<h3>Zanjirni o'zingiz hisoblang</h3>
+<p>Jami qatorlarga to'qilgan summalar kiriting (mln so'm). Pastda har formula qatori qanday chiqishini ko'rasiz. Masalan, zaxirani oshirsangiz, sof foyda qancha kamayishini kuzating.</p>
+<div class="calc">
+<div class="form">
+<label>1j Jami foizli daromad<input id="pl1" type="number" step="10" value="1200"></label>
+<label>2k Jami foizli xarajat<input id="pl2" type="number" step="10" value="700"></label>
+<label>3a–3d Zaxira xarajatlari<input id="pl3" type="number" step="10" value="90"></label>
+<label>4h Jami foizsiz daromad<input id="pl4" type="number" step="10" value="260"></label>
+<label>5f Jami foizsiz xarajat<input id="pl5" type="number" step="10" value="60"></label>
+<label>7l Operatsion xarajatlar<input id="pl7" type="number" step="10" value="380"></label>
+<label>8a Foyda solig'i<input id="pl8" type="number" step="5" value="45"></label>
+</div>
+<div class="out"><div class="kpi" id="plKpi"></div><div class="scroll"><table class="res" id="plTab"></table></div></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h3>Hisob qaysi qatorga tushadi: moslagich</h3>
+<p>Istalgan 5 xonali balans kodini kiriting. Moslagich uni 3-jadval va 4-jadval qatoriga xuddi so'rovdagi CASE kabi moslaydi. Masalan: 40201, 44101, 45994, 50106, 50615, 56806, 56710, 56901, 12501.</p>
+<div class="calc">
+<div class="form">
+<label>Balans kodi (5 xona)<input id="mpIn" type="text" inputmode="numeric" maxlength="20" value="56806"></label>
+<p class="mut small">20 xonali hisob raqamini kiritsangiz ham bo'ladi: birinchi 5 raqami olinadi.</p>
+</div>
+<div class="out" id="mpOut"></div>
+</div>
+
+<h3>So'rov qadamma-qadam</h3>
+<p>3-jadval so'rovi bir nechta WITH blokidan iborat. Har blok bitta savolga javob beradi. Quyidagi nomlar shartli: sizning manbangizda ustunlar boshqacha atalgan bo'lishi mumkin, lekin mantiq bir xil.</p>
+<div class="hist">
+<div><b>1. Kalendar</b>Yil boshidan oxirigacha har kun uchun bitta qator. Bu kerak, chunki harakat bo'lmagan kunlarda ham YTD summa chiqishi kerak.<span class="why"> SQL: generate_series bilan 0 dan 364 gacha kun qo'shish.</span></div>
+<div><b>2. Kunlik summa</b>Manba jadvaldan har kun, har daromad yoki xarajat kodi (birinchi 5 raqam) va har korrespondent kod bo'yicha summa.<span class="why"> Bo'linadigan kodlarda kalit kengaytiriladi, masalan kod + hisob raqamining oxiri.</span></div>
+<div><b>3. Faol juftliklar</b>Yil davomida kamida bir marta harakat bo'lgan kod juftliklari ro'yxati.<span class="why"> Kalendar faqat shular bilan ko'paytiriladi, hamma kodlar bilan emas.</span></div>
+<div><b>4. YTD</b>Kalendar × juftliklar, unga kunlik summa LEFT JOIN, so'ng SUM OVER (PARTITION BY juftlik ORDER BY sana ROWS UNBOUNDED PRECEDING).<span class="why"> Har kun uchun yil boshidan shu kungacha yig'indi chiqadi.</span></div>
+<div><b>5. Sinf ishorasi</b>Har kun uchun 4-sinf va 5-sinf jamisining ishorasi topiladi va har juftlik summasi shu ishoraga ko'paytiriladi.<span class="why"> Daromad va xarajat jadvalda musbat chiqadi, storno esa qatorni kamaytiradi. Pastdagi mashqni ko'ring.</span></div>
+<div><b>6. Qatorlar lug'ati</b>Jadvaldagi barcha qatorlar ro'yxati, har biri o'z kodi va tartib raqami bilan.<span class="why"> Shu tufayli summasi nol bo'lgan qator ham jadvalda ko'rinadi va hech bir qator tushib qolmaydi.</span></div>
+<div><b>7. Moslash</b>CASE: kod boshiga qarab qator kodi (1a, 2b, 3c …). Aniq ro'yxatlar oldin, umumiy guruhlar keyin, "boshqa" eng oxirida.<span class="why"> CASE yuqoridan pastga birinchi mos kelgan shartda to'xtaydi, shuning uchun tartib muhim.</span></div>
+<div><b>8. Qator summalari</b>Har sana va qator bo'yicha yig'indi, kalendar × lug'at bilan LEFT JOIN, bo'sh joy nol.<span class="why"> Har qator ming so'mga yaxlitlanadi.</span></div>
+<div><b>9. Jami va formulalar</b>Bo'lim sarlavhalari va formula qatorlari (1j, 2k, 3, 3e, 6, 8, 9, 10) UNION ALL bilan qo'shiladi.<span class="why"> Jamilar yaxlitlangan qatorlardan yig'iladi, shunda jadvalda "bolalar = ota" aniq bajariladi.</span></div>
+<div><b>10. Yozish</b>Natija har kun uchun jadvalga yoziladi.<span class="why"> Faqat yangi sanalarning bo'limlarini almashtiradigan usulni tanlang (pastdagi xatolar ro'yxatiga qarang).</span></div>
+</div>
+
+<h3>YTD qanday chiqadi: kichik misol</h3>
+<p>Bitta daromad juftligi. Harakat faqat uch kunda bo'lgan, lekin YTD har kun uchun bor.</p>
+<div class="scroll"><table class="res"><thead><tr><th>Sana</th><th class="n">Kunlik summa</th><th class="n">YTD (yil boshidan)</th><th>Izoh</th></tr></thead><tbody>
+<tr><td>01.01</td><td class="n">40</td><td class="n">40</td><td>birinchi foiz hisoblandi</td></tr>
+<tr><td>02.01</td><td class="n">0</td><td class="n">40</td><td>harakat yo'q, YTD o'zgarmadi</td></tr>
+<tr><td>03.01</td><td class="n">55</td><td class="n">95</td><td>yana foiz</td></tr>
+<tr><td>04.01</td><td class="n">−10</td><td class="n">85</td><td>storno: xato hisoblangan foiz qaytarildi</td></tr>
+<tr><td>05.01</td><td class="n">0</td><td class="n">85</td><td>harakat yo'q</td></tr>
+</tbody></table></div>
+<pre class="sql">SUM(kunlik_summa) OVER (
+  PARTITION BY pl_hisob, kor_hisob
+  ORDER BY sana
+  ROWS UNBOUNDED PRECEDING) AS ytd</pre>
+<p>ROWS yozilishi shart: 5.1-darsdagidek, RANGE bir xil sanali qatorlarni birlashtiradi. Bu yerda har juftlik-sana bitta qator bo'lgani uchun natija bir xil chiqadi, lekin ROWS aniqroq va tezroq.</p>
+
+<h3>Ishora mashqi: storno qatorni kamaytirishi kerak</h3>
+<p>Bu misolda manba summani "debet minus kredit" deb beradi: daromad (kreditda yoziladi) manfiy, xarajat (debetda yoziladi) musbat. Jadvalda esa ikkalasi musbat bo'lishi kerak. Ikki usulni solishtiring. Summalar ming so'mda.</p>
+<div class="flowsteps" id="sgBtns"></div>
+<div class="scroll"><table class="res" id="sgTab"></table></div>
+<div class="op" id="sgTxt"></div>
+</div></section>
+
+<section><div class="w">
+<h3>Maxsus holatlar</h3>
+<div class="g2">
+<div class="card"><h3>Bitta kod ikki qatorga</h3><p>459 guruhidagi bir kod hisob raqamining oxiriga qarab ikki xil foizsiz daromad qatoriga bo'linadi. Faqat 5 xonali kod bilan buni ajratib bo'lmaydi: kunlik summada kalitni kengaytirish kerak (kod + oxirgi raqamlar). Bo'lish qoidasini etalon muallifidan oling.</p></div>
+<div class="card"><h3>Xarajatdan xarajatga o'tkazma</h3><p>Bir 5-sinf hisobidan boshqasiga o'tkazish (masalan, xarajat noto'g'ri hisobga yozilib, keyin to'g'risiga ko'chirilgan) ikkala qatorni o'zgartiradi. Uni olib tashlash shartini o'zingizcha qo'shmang: yo'riqnomada bo'lmasa, etalon bilan moslik buziladi.</p></div>
+<div class="card"><h3>Qator yo'qolishi</h3><p>Qatorlar lug'atida biror qator (masalan, 7-bo'limning qo'shimcha qatori) unutilsa, uning summasi hech qayerda ko'rinmaydi yoki "boshqa" ga tushadi. Lug'atni yo'riqnomadagi qatorlar bilan bittalab solishtiring.</p></div>
+<div class="card"><h3>Mahalliy va xorijiy ustun</h3><p>Ba'zi ko'rinishlarda summa korrespondent hisobga qarab "mahalliy" va "xorijiy" ga bo'linadi. Bunda jami har doim ham "mahalliy + xorijiy" yaxlitlangan yig'indisiga teng chiqmaydi. Agar faqat jami kerak bo'lsa, bo'linishni olib tashlash ishni soddalashtiradi.</p></div>
+</div>
+
+<h3>Ko'p uchraydigan xatolar</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Xato</th><th>Nima bo'ladi</th><th>To'g'risi</th></tr></thead><tbody>
+<tr><td>Bo'limlarni almashtirmasdan butun jadvalni qayta yozish (INSERT OVERWRITE)</td><td>Bir kunni yuklaysiz, yil davomidagi boshqa kunlar o'chib ketadi</td><td>Ombor faqat yangi sanalar bo'limini almashtiradigan rejimda yozsin (masalan, dinamik bo'lim almashtirish)</td></tr>
+<tr><td>Har juftlik summasiga ABS qo'llash</td><td>Storno musbatga aylanib, qatorga qo'shiladi</td><td>Sinf jamisining ishorasiga ko'paytirish</td></tr>
+<tr><td>Jamini yaxlitlanmagan summadan hisoblash</td><td>Jadvalda jami bolalar yig'indisidan 1–2 ming farq qiladi</td><td>Avval qatorlarni yaxlitlash, keyin jamilarni ulardan yig'ish</td></tr>
+<tr><td>Kodni to'liq uzunlikda solishtirish</td><td>Hech bir hisob qatorga tushmaydi yoki noto'g'ri tushadi</td><td>SUBSTR(kod,1,5)</td></tr>
+<tr><td>CASE da umumiy guruhni aniq ro'yxatdan oldin yozish</td><td>Aniq kod umumiy qatorga tushib ketadi</td><td>Aniq kodlar yuqorida, guruhlar pastda</td></tr>
+<tr><td>INSERT ichida ORDER BY</td><td>Hech narsa bermaydi, faqat vaqt oladi</td><td>Tartibni o'qish so'rovida bering</td></tr>
+<tr><td>Kalendarni barcha kodlar bilan ko'paytirish</td><td>365 × minglab juftlik: so'rov sekin va xotira ko'p oladi</td><td>Faqat faol juftliklar; kerak bo'lsa faqat kerakli sanalar</td></tr>
+<tr><td>Yo'riqnomada yo'q filtr qo'shish</td><td>Etalon bilan moslik buziladi</td><td>Har filtr uchun yo'riqnomada yoki etalon muallifida asos bo'lsin</td></tr>
+</tbody></table></div>
+
+<h3>Umumiy so'rov qolipi</h3>
+<p>Quyidagi qolip har qanday oqim jadvali uchun mos. Jadval va ustun nomlari shartli, CASE ichini o'z jadvalingiz yo'riqnomasidan to'ldirasiz.</p>
+<pre class="sql">WITH kalendar AS (            -- 1. yilning har kuni
+  SELECT DATE '2026-01-01' + n AS sana
+  FROM generate_series(0, 364) AS t(n)
+),
+kunlik AS (                   -- 2. kunlik summa, juftlik bo'yicha
+  SELECT sana,
+         SUBSTR(pl_hisob, 1, 5)  AS pl_kod,
+         SUBSTR(kor_hisob, 1, 5) AS kor_kod,
+         SUM(summa_ekv)          AS summa
+  FROM fz_manba
+  WHERE sana BETWEEN DATE '2026-01-01' AND DATE '2026-12-31'
+  GROUP BY 1, 2, 3
+),
+juftlik AS (                  -- 3. faol juftliklar
+  SELECT DISTINCT pl_kod, kor_kod FROM kunlik
+),
+ytd AS (                      -- 4. yil boshidan yig'indi
+  SELECT k.sana, j.pl_kod, j.kor_kod,
+         SUM(COALESCE(d.summa, 0)) OVER (
+           PARTITION BY j.pl_kod, j.kor_kod
+           ORDER BY k.sana ROWS UNBOUNDED PRECEDING) AS ytd
+  FROM kalendar k
+  CROSS JOIN juftlik j
+  LEFT JOIN kunlik d
+         ON d.sana = k.sana AND d.pl_kod = j.pl_kod AND d.kor_kod = j.kor_kod
+),
+ishora AS (                   -- 5. sinf jamisining ishorasi
+  SELECT sana, SUBSTR(pl_kod, 1, 1) AS sinf, SIGN(SUM(ytd)) AS s
+  FROM ytd GROUP BY 1, 2
+),
+moslangan AS (                -- 7. hisob -> qator
+  SELECT y.sana,
+         CASE
+           WHEN SUBSTR(y.pl_kod,1,5) IN ('56802','56803','56814') THEN '3a'
+           WHEN SUBSTR(y.pl_kod,1,3) = '402' THEN '1a'
+           -- ... yo'riqnomadagi har qator uchun bitta WHEN
+           ELSE 'BOSHQA'
+         END AS qator,
+         y.ytd * i.s AS summa
+  FROM ytd y
+  JOIN ishora i ON i.sana = y.sana AND i.sinf = SUBSTR(y.pl_kod, 1, 1)
+),
+qatorlar AS (                 -- 8. qator summasi, ming so'mda
+  SELECT k.sana, l.qator,
+         ROUND(COALESCE(SUM(m.summa), 0) / 100000, 0) AS summa
+  FROM kalendar k
+  CROSS JOIN qator_lugati l
+  LEFT JOIN moslangan m ON m.sana = k.sana AND m.qator = l.qator
+  GROUP BY 1, 2
+)
+SELECT sana, qator, summa FROM qatorlar
+UNION ALL                     -- 9. formula qatorlari
+SELECT sana, '3',
+       SUM(CASE WHEN qator = '1j' THEN summa
+                WHEN qator = '2k' THEN -summa ELSE 0 END)
+FROM ( ... 1j va 2k ni yaxlitlangan qatorlardan yig'ish ... ) t
+GROUP BY sana;</pre>
+<p class="mut small">Formula qatorlari zanjir bo'lgani uchun (3 dan 3e, undan 6, undan 8) ularni bosqichma-bosqich, har biri oldingisidan hisoblang. Qolipdagi oxirgi blok faqat yo'nalishni ko'rsatadi.</p>
+
+<div class="sum">
+<h3>7.2-dars xulosalari</h3>
+<ol>
+<li>3-jadval oqim turida: har kun uchun yil boshidan aylanma (YTD).</li>
+<li>Zanjir: foizli daromad − foizli xarajat = sof foizli daromad; − zaxira; + foizsiz daromad − foizsiz xarajat; − operatsion xarajat = soliqqa qadar foyda; − soliq = sof foyda.</li>
+<li>Kalendar kerak: harakat bo'lmagan kunlarda ham YTD chiqishi uchun.</li>
+<li>Ishorani sinf jamisi bo'yicha bering: ABS storno ni qo'shib yuboradi.</li>
+<li>Qatorlar lug'ati nol qatorlarni ham ko'rsatadi va qator yo'qolishidan saqlaydi.</li>
+<li>CASE da aniq kodlar yuqorida, guruhlar pastda, "boshqa" eng oxirida.</li>
+<li>Avval yaxlitlang, keyin jamilarni yaxlitlangan qatorlardan yig'ing.</li>
+<li>Yozishda faqat yangi sanalar bo'limini almashtiring.</li>
+</ol>
+<h3>Atamalar lug'ati</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Atama</th><th>Oddiy tilda</th></tr></thead><tbody>
+<tr><td>Sof foizli daromad</td><td>Olingan foiz minus to'langan foiz</td></tr>
+<tr><td>Zaxira (rezerv) xarajati</td><td>Qaytmasligi mumkin bo'lgan kreditlar uchun oldindan qilingan xarajat</td></tr>
+<tr><td>Foizsiz daromad</td><td>Komissiya, valyuta va boshqa foiz bo'lmagan daromadlar</td></tr>
+<tr><td>Operatsion xarajat</td><td>Ish haqi, ijara, jihozlar kabi bankni yuritish xarajatlari</td></tr>
+<tr><td>Korrespondent hisob (kor-hisob)</td><td>Provodkaning ikkinchi tomonidagi hisob</td></tr>
+<tr><td>Storno</td><td>Xato provodkani teskari provodka bilan bekor qilish</td></tr>
+<tr><td>Sinf ishorasi</td><td>4-sinf yoki 5-sinf jamisining plyus yoki minus belgisi</td></tr>
+<tr><td>Qatorlar lug'ati</td><td>Jadvaldagi barcha qatorlarning ro'yxati</td></tr>
+</tbody></table></div>
+</div>
+<h3>Mustahkamlash testi</h3>
+<div class="quiz" id="q72"></div>
+</div></section>
+
+<div class="lhead" id="d73"><div class="w">
+<p class="no">7.3-dars</p>
+<h2>4-jadval: foiz daromadi va xarajatlari kimdan va kimga</h2>
+<p>3-jadval "qancha foiz topdik" deydi. 4-jadval shu foizni ochib beradi: qaysi turdagi qarz oluvchidan, qaysi qimmatli qog'ozdan topildi va qaysi turdagi depozitchiga to'landi. Qurilishi 3-jadval bilan bir xil, farqi qatorlar va "qisman" hisoblarda.</p>
+<div class="intro">
+<div><b>Bu nima</b>Foizli daromad va foizli xarajatlar tahlili: kreditlar qarz oluvchi turi bo'yicha, banklararo, qimmatli qog'ozlar, boshqa daromadlar; depozitlar turi va depozitchi turi bo'yicha, boshqa foizli xarajatlar.</div>
+<div><b>Qayerda ishlatiladi</b>MB bankning foiz marjasi qayerdan kelishini ko'radi: aholidanmi, korxonalardanmi, davlatdanmi. Bank ichida mahsulot va mijoz segmentlarining foydaliligi shu jadvaldan baholanadi.</div>
+<div><b>Maqsad</b>4-jadval tuzilishini tushunish, qarz oluvchi va depozitchi turiga qarab bo'linadigan qatorlarni qura olish va natijani 3-jadval bilan tekshirish.</div>
+</div>
+</div></div>
+
+<section><div class="w">
+<h3>Qanday paydo bo'ldi</h3>
+<div class="hist">
+<div><b>1. Jami foiz yetarli emas</b>Ikki bankning foizli daromadi bir xil bo'lishi mumkin, lekin biri aholiga, ikkinchisi davlat korxonalariga kredit bergan bo'ladi. Risk butunlay boshqa.<span class="why"> Natija: MB foizni qarz oluvchi turi bo'yicha ochib ko'rsatishni so'radi.</span></div>
+<div><b>2. Depozit narxi ham muhim</b>Bank qimmat muddatli depozitga tayansa, foiz marjasi siqiladi. Talab qilib olinguncha depozit arzon, lekin tez chiqib ketadi.<span class="why"> Natija: xarajat tomoni depozit turi va depozitchi turi bo'yicha bo'linadi.</span></div>
+<div><b>3. Kod yetmaydigan joylar</b>Ba'zi daromad kodlari bir nechta qarz oluvchi turiga tegishli. Kodga qarab qatorni aniqlab bo'lmaydi.<span class="why"> Natija: so'rovga mijoz va shartnoma ma'lumotlari qo'shiladi. Bu 4-jadvalning eng qiyin qismi.</span></div>
+</div>
+
+<h3>Tuzilishi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Bo'lim</th><th>Mazmuni</th><th>Hisoblar</th><th>Jami qator</th></tr></thead><tbody>
+<tr><td>1a–1h</td><td>Kreditlar bo'yicha foizli daromad, qarz oluvchi turiga qarab</td><td>414–447 guruhlari va 451 guruhidan</td><td>1i</td></tr>
+<tr><td>2a, 2b</td><td>Banklararo: MBdagi va boshqa banklardagi hisoblar bo'yicha</td><td>402, 404</td><td>2c</td></tr>
+<tr><td>3a–3f</td><td>Qimmatli qog'ozlar bo'yicha, turiga qarab</td><td>406xx, 407xx ichidan aniq kodlar</td><td>3g</td></tr>
+<tr><td>4a–4e</td><td>448 guruhi, ichidagi kodlar bo'yicha</td><td>448xx</td><td>4f</td></tr>
+<tr><td>5a, 5b</td><td>Boshqa foizli daromadlar</td><td>450; 410, 412, 449</td><td>–</td></tr>
+<tr><td><b>6</b></td><td colspan="2">Jami foizli daromadlar</td><td>1i + 2c + 3g + 4f + 5a + 5b</td></tr>
+<tr><td>7A</td><td>Talab qilib olinguncha depozitlar bo'yicha xarajat, depozitchi turiga qarab</td><td>501xx</td><td>7Ag</td></tr>
+<tr><td>7B</td><td>Muddatli depozitlar bo'yicha xarajat, depozitchi turiga qarab</td><td>506xx, 511xx</td><td>7Bg</td></tr>
+<tr><td>7C</td><td colspan="2">Depozitlar bo'yicha jami</td><td>7Ag + 7Bg</td></tr>
+<tr><td>8a–8d</td><td>Boshqa foizli xarajatlar</td><td>526; 531/541; 543; 516, 521, 549, 542xx</td><td>8e</td></tr>
+<tr><td><b>9</b></td><td colspan="2">Jami foizli xarajatlar</td><td>7C + 8e</td></tr>
+</tbody></table></div>
+<p class="mut small">Har bo'lim ichidagi qatorlarning aniq ro'yxati va nomlari yo'riqnomada. Bir xil hisob 3-jadvalda bitta qatorga, 4-jadvalda esa batafsilroq qatorga tushadi: yuqoridagi moslagich ikkalasini ko'rsatadi.</p>
+
+<h3>"Qisman" hisoblar: qatorni kod emas, mijoz aniqlaydi</h3>
+<p>Muhim nuqta: daromad yoki xarajat hisobi <b>bankning o'ziniki</b>. Uning egasi qarz oluvchi emas. Qarz oluvchini topish uchun provodkaning ikkinchi tomoniga qaraymiz: foiz qaysi mijozning kredit yoki hisobvarag'idan kelgan. Keyin o'sha hisob orqali shartnoma va mijozga, mijozdan esa uning turiga o'tamiz.</p>
+<svg class="d" viewBox="0 0 1000 200" role="img" aria-label="Qisman hisob uchun yo'l: daromad provodkasi, mijoz hisobi, shartnoma, mijoz, mijoz turi, 4-jadval qatori">
+<defs><marker id="ar73" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)">
+<rect class="bx" x="10" y="50" width="160" height="90"/><text class="t" x="90" y="88" text-anchor="middle">Provodka</text><text class="s" x="90" y="112" text-anchor="middle">daromad kodi</text>
+<rect class="bx" x="210" y="50" width="160" height="90"/><text class="t" x="290" y="88" text-anchor="middle">Mijoz hisobi</text><text class="s" x="290" y="112" text-anchor="middle">ikkinchi tomon</text>
+<rect class="bx" x="410" y="50" width="160" height="90"/><text class="t" x="490" y="88" text-anchor="middle">Shartnoma</text><text class="s" x="490" y="112" text-anchor="middle">kredit yoki depozit</text>
+<rect class="bx" x="610" y="50" width="160" height="90"/><text class="t" x="690" y="88" text-anchor="middle">Mijoz</text><text class="s" x="690" y="112" text-anchor="middle">turi: 08, 11, 09, 01</text>
+<rect class="yl" x="810" y="50" width="180" height="90"/><text class="t on" x="900" y="88" text-anchor="middle">4-jadval qatori</text><text class="s on" x="900" y="112" text-anchor="middle">kod + mijoz turi</text>
+<path class="ln" d="M170 95 H208" marker-end="url(#ar73)"/>
+<path class="ln" d="M370 95 H408" marker-end="url(#ar73)"/>
+<path class="ln" d="M570 95 H608" marker-end="url(#ar73)"/>
+<path class="ln" d="M770 95 H808" marker-end="url(#ar73)"/>
+<path class="ln dash" d="M290 140 V175 H690 V142" marker-end="url(#ar73)"/>
+<text class="xs" x="360" y="192">shartnoma bo'lmasa: hisob egasi orqali to'g'ridan-to'g'ri</text>
+</g>
+</svg>
+<p>Bitta namuna kod bo'yicha beshta foiz yozuvini ikki usulda qatorga soling. Summalar ming so'mda, to'qilgan.</p>
+<div class="flowsteps" id="qmBtns"></div>
+<div class="scroll"><table class="res" id="qmTab"></table></div>
+<div class="op" id="qmTxt"></div>
+<div class="note"><b>Agar mijoz yoki shartnoma jadvallari omborda bo'lmasa.</b> Hisobot ombordan (masalan, lakehouse) qurilayotgan bo'lsa-yu, kredit shartnomalari yoki mijozlar jadvali hali u yerga yuklanmagan bo'lsa, "qisman" qatorlarni to'liq hisoblab bo'lmaydi. Buni yashirmang: qaysi qatorlar to'liq emasligini yozib qo'ying va kerakli jadvallarni omborga yuklashni so'rang. Vaqtincha qaror (masalan, kodni bitta qatorga qo'yish) etalonga qarab va hujjatlashtirilgan holda bo'lsin.</div>
+</div></section>
+
+<section><div class="w">
+<h3>3- va 4-jadvalni bir-biri bilan tekshirish</h3>
+<p>Ikkala jadval bir xil 4- va 5-sinf foiz hisoblaridan yig'iladi. Shuning uchun quyidagi tengliklarni har kun tekshirish foydali. Agar hisoblar ro'yxati ikkala jadvalda bir xil bo'lsa, farq nol chiqishi kerak. Farq chiqsa, birida hisob tushib qolgan yoki ikki marta kirgan.</p>
+<div class="eq"><div>3-jadval 1j<small>jami foizli daromad</small></div><b>=</b><div>4-jadval 6<small>jami foizli daromadlar</small></div></div>
+<div class="eq"><div>3-jadval 2k<small>jami foizli xarajat</small></div><b>=</b><div>4-jadval 9<small>jami foizli xarajatlar</small></div></div>
+<pre class="sql">SELECT a.sana,
+       a.summa AS j3_1j, b.summa AS j4_6, a.summa - b.summa AS farq
+FROM jadval3 a
+JOIN jadval4 b ON b.sana = a.sana
+WHERE a.qator = '1j' AND b.qator = '6'
+  AND a.summa &lt;&gt; b.summa;   -- bo'sh natija = hammasi teng</pre>
+<p>Yaxlitlash sababli 1–2 ming so'm farq bo'lishi mumkin: 4-jadvalda qatorlar ko'proq, har biri alohida yaxlitlanadi. Bunday farqni hujjatlashtiring, kattaroq farqni esa hisoblar bo'yicha qidiring.</p>
+
+<h3>Etalon bilan farqni qidirish tartibi</h3>
+<ol>
+<li>Farq qaysi qatorda va qaysi sanadan boshlanganini toping.</li>
+<li>O'sha sanada qator ichidagi hisob juftliklarini etalon bilan solishtiring (FULL OUTER JOIN, 6.1-dars).</li>
+<li>Farq bitta hisobda bo'lsa, uning kunlik summalarini ko'ring: storno, o'tkazma yoki bo'linadigan kod emasmi.</li>
+<li>Farq bir sanadan keyin to'xtab qolgan bo'lsa, etalonning o'zi o'sha sanada yangilanmay qolmaganini tekshiring.</li>
+<li>Har topilgan sababni yozib boring. Keyingi oyda xuddi shu savol yana chiqadi.</li>
+</ol>
+
+<div class="sum">
+<h3>7.3-dars xulosalari</h3>
+<ol>
+<li>4-jadval 3-jadvaldagi foizli daromad va xarajatni ochib beradi.</li>
+<li>So'rov qolipi 3-jadval bilan bir xil: kalendar, kunlik summa, YTD, ishora, moslash, jami.</li>
+<li>Daromad va xarajat hisobi bankniki: qarz oluvchini provodkaning ikkinchi tomonidan topasiz.</li>
+<li>"Qisman" qatorlar uchun hisob → shartnoma → mijoz → mijoz turi yo'li kerak.</li>
+<li>Kerakli jadval omborda bo'lmasa, qaysi qator to'liq emasligini ochiq yozing.</li>
+<li>3-jadval 1j = 4-jadval 6 va 2k = 9 tengligini har kun tekshiring.</li>
+<li>Etalon bilan farqni qator → sana → hisob juftligi tartibida qidiring.</li>
+</ol>
+<h3>Atamalar lug'ati</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Atama</th><th>Oddiy tilda</th></tr></thead><tbody>
+<tr><td>Qarz oluvchi turi</td><td>Kredit olgan mijozning toifasi: jismoniy shaxs, YaTT, xususiy korxona, davlat va h.k.</td></tr>
+<tr><td>Depozitchi turi</td><td>Pul qo'ygan mijozning toifasi</td></tr>
+<tr><td>Talab qilib olinguncha depozit</td><td>Mijoz istagan payt oladigan depozit</td></tr>
+<tr><td>Muddatli depozit</td><td>Belgilangan sanagacha qo'yilgan depozit</td></tr>
+<tr><td>Mijoz turi kodi</td><td>Mijozlar jadvalidagi toifa belgisi (masalan, 08 jismoniy shaxs)</td></tr>
+<tr><td>Ombor (lakehouse)</td><td>Bank tizimlaridan nusxa olingan, hisobotlar quriladigan ma'lumotlar ombori</td></tr>
+</tbody></table></div>
+</div>
+<h3>Mustahkamlash testi</h3>
+<div class="quiz" id="q73"></div>
+</div></section>
 <section id="oxir" class="band"><div class="w">
 <h2>Kurs yakuni: istalgan yangi hisobotga yondashish algoritmi</h2>
-<p>Olti bosqichning hammasi bitta ish tartibiga birlashadi. Yangi hisobot talabi kelganda shu ketma-ketlikda yuring.</p>
+<p>Barcha bosqichlar bitta ish tartibiga birlashadi. 7-bosqichdagi 980 jadvallari shu tartibning ishlangan misoli. Yangi hisobot talabi kelganda shu ketma-ketlikda yuring.</p>
 <div class="hist">
 <div><b>1. Talabni o'qing (4-bosqich)</b>Nima so'ralyapti, qaysi sanaga, qaysi birlikda, qaysi kodlarda. Maydon ortidagi maqsadni toping: kapital, likvidlik, kredit sifati, AML.</div>
 <div><b>2. Buxgalteriyaga tarjima qiling (1–2-bosqich)</b>Har maydon qaysi balans hisobining qoldig'i yoki aylanmasi, qaysi mahsulot hodisasi. Brutto yoki sof, balans yoki balansdan tashqari.</div>
@@ -1879,7 +2384,7 @@ SELECT s.hisob_id, s.sana,
 <div><b>6. Tekshiring (6-bosqich)</b>Sverka, qatorlar soni, o'tgan davr, to'ldirilganlik, dublikat, format, spravochnik.</div>
 <div><b>7. Hujjatlashtiring</b>So'rov, tekshiruvlar, topilgan kamchiliklar (GAP) va qabul qilingan qarorlar. Keyingi davrda shu tayyor ish bo'ladi.</div>
 </div>
-<div class="note"><b>Eslatma.</b> Bu sahifadagi hisob kodlari MB hisoblar rejasidan, tizim ko'rsatkichlari MBning 2025-yil moliyaviy barqarorlik sharhidan olingan. Reja va normativlar yangilanib turadi, shuning uchun ishda amaldagi tahrirni tekshiring. Kalkulyatorlardagi og'irliklar va misollar o'quv maqsadida soddalashtirilgan. SQL dagi jadval nomlari shartli.</div>
+<div class="note"><b>Eslatma.</b> Bu sahifadagi hisob kodlari MB hisoblar rejasidan, tizim ko'rsatkichlari MBning 2025-yil moliyaviy barqarorlik sharhidan olingan. Reja va normativlar yangilanib turadi, shuning uchun ishda amaldagi tahrirni tekshiring. Kalkulyatorlardagi og'irliklar va misollar o'quv maqsadida soddalashtirilgan. SQL dagi jadval nomlari shartli. 7-bosqichdagi barcha summalar o'quv uchun to'qilgan.</div>
 </div></section>
 <script>
 {
@@ -2050,6 +2555,113 @@ function fa(){const g=k=>+$(k).value||0;const A=g("faA"),E=g("faE"),EA=g("faEA")
  $("faTxt").innerHTML="Sof foyda = foiz daromadi − foiz xarajati + komissiya − operatsion xarajat − zaxira − soliq = "+f(NI,0)+" mlrd. DuPont tekshiruvi: "+f(pc(NI,A),2)+"% × "+f(E?A/E:0,2)+" = "+f(pc(NI,A)*(E?A/E:0),1)+"%, bu ROE ga teng."}
 if($("faA")){document.querySelectorAll("[id^=fa]").forEach(x=>x.addEventListener("input",fa));fa()}
 
+/* ---------- 7-bosqich: 980 ish tartibi ---------- */
+stepper("tbBtns","tbn",9,"tbl",9,"tbTxt",[
+ {b:"1. Yo'riqnoma",n:[0],l:[],t:"<h3>Avval yo'riqnoma, keyin SQL</h3><p>Jadvalning har qatori uchun kodlar ro'yxatini, ota qatorlarni, formula qatorlarini va birlikni yozib oling. Beshta savolga javob bering: qaysi sana, qator nimadan, ustun nimani bo'ladi, qaysi birlik, qanday tekshiriladi. Shu ro'yxat keyin 6-qadamdagi CASE ga aylanadi.</p>"},
+ {b:"2. Manba",n:[1],l:[0],t:"<h3>Qaysi jadvaldan olinadi</h3><p>Oqim jadvali uchun provodkalar yoki kunlik aylanmalar: daromad yoki xarajat hisobi, korrespondent hisob, mijoz hisobi, sana, so'm ekvivalentidagi summa. Holat jadvali uchun sanadagi qoldiq. Summa tiyinda bo'lsa, buni hozirdan belgilab qo'ying.</p>"},
+ {b:"3. Kunlik summa",n:[2],l:[1],t:"<h3>Har kun, har juftlik bo'yicha bitta qator</h3><p>Kodning birinchi 5 raqami va korrespondent kod bo'yicha <code>GROUP BY</code>. Bitta kod ikki qatorga bo'linadigan bo'lsa, kalit shu yerda kengaytiriladi (masalan, kod + hisob raqamining oxiri). Holat jadvalida bu qadam o'rniga \"har hisob uchun sanagacha oxirgi qoldiq\" olinadi.</p>"},
+ {b:"4. YTD yoki qoldiq",n:[3],l:[2],t:"<h3>Yil boshidan yig'indi</h3><p>Kalendar × faol juftliklar, unga kunlik summa LEFT JOIN, so'ng <code>SUM OVER (PARTITION BY juftlik ORDER BY sana ROWS UNBOUNDED PRECEDING)</code>. Natija: har kun uchun yil boshidan aylanma. Holat jadvalida bu yerda muddat ham qo'shiladi: shartnoma tugash sanasi va savatcha.</p>"},
+ {b:"5. Ishora",n:[4],l:[3],t:"<h3>Plyus yoki minus</h3><p>Manbada daromad va xarajat turli ishorada keladi. Har sana uchun 4-sinf va 5-sinf jamisining ishorasini topib, har juftlikni shu ishoraga ko'paytiring. Shunda daromad ham, xarajat ham musbat chiqadi, storno esa qatorni kamaytiradi. ABS bu ishni buzadi (7.2-darsdagi mashq).</p>"},
+ {b:"6. Moslash",n:[5,0],l:[4,8],t:"<h3>Hisob → qator</h3><p>Yo'riqnomadagi ro'yxat CASE ga aylanadi. Aniq kodlar yuqorida, umumiy guruhlar pastda, \"boshqa\" eng oxirida. \"Qisman\" qatorlar uchun bu yerda mijoz turi yoki shartnoma belgisi ham kerak (7.3-dars).</p>"},
+ {b:"7. Qatorlar, jami",n:[6],l:[5],t:"<h3>Qator summalari va formulalar</h3><p>Har sana va qator bo'yicha yig'indi. Qatorlar lug'ati bilan LEFT JOIN: summa nol bo'lsa ham qator ko'rinadi. Keyin ota qatorlar va formula qatorlari (masalan, 3 = 1j − 2k) qo'shiladi.</p>"},
+ {b:"8. Yaxlitlash",n:[7],l:[6],t:"<h3>Ming so'm, butun son</h3><p>Tiyindan ming so'mga: 100 000 ga bo'lish va butunga yaxlitlash. Avval bola qatorlar yaxlitlanadi, jamilar esa yaxlitlangan qatorlardan yig'iladi. Aks holda jadvalda jami bolalar yig'indisidan 1–2 ming farq qiladi.</p>"},
+ {b:"9. Sverka",n:[8],l:[7],t:"<h3>Isbot: etalon va boshqa jadvallar</h3><p>Bir necha sana bo'yicha har qator etalon bilan solishtiriladi. Bolalar = ota, boshqa jadval bilan tenglik (masalan, 3- va 4-jadvaldagi foiz jamilari), \"boshqa\" ga tushganlar ro'yxati. Farq bo'lsa: qator → sana → hisob juftligi tartibida qidiriladi.</p>"}]);
+
+/* ---------- muddat savatchasi ---------- */
+function bk(){const d=$("bkD").value,e=$("bkE").value;if(!$("bkKpi"))return;
+ const D=d?new Date(d+"T00:00:00Z"):null,E=e?new Date(e+"T00:00:00Z"):null;
+ const n=(D&&E)?Math.round((E-D)/864e5):null;
+ const B=[["Muddatsiz",0],["1–7 kun",7],["8–30 kun",30],["31–90 kun",90],["91–180 kun",180],["181–365 kun",365],["1–2 yil",730],["2–3 yil",1095],["3–5 yil",1825],["5–10 yil",3650],["10 yildan ortiq",Infinity]];
+ let k=0;if(n!==null&&n>0)k=B.findIndex((b,i)=>i>0&&n<=b[1]);
+ $("bkKpi").innerHTML='<div><small>Qolgan kunlar</small><b>'+(n===null?"—":f(n,0))+'</b></div><div class="hl"><small>Savatcha</small><b>'+B[k][0]+'</b></div>';
+ $("bkBars").innerHTML=B.map((b,i)=>'<div class="r"><span>'+b[0]+'</span><div class="t"><div class="f '+(i===k?"b":"m")+'" style="width:'+(i===k?100:6)+'%"></div></div><span class="v">'+(i===k?"shu yerga":"")+'</span></div>').join("")}
+["bkD","bkE"].forEach(id=>{const x=$(id);if(x)x.addEventListener("input",bk)});bk();
+
+/* ---------- 3-jadval zanjiri ---------- */
+function pl(){if(!$("plKpi"))return;const g=k=>+$(k).value||0;
+ const a=g("pl1"),b=g("pl2"),z=g("pl3"),c=g("pl4"),d=g("pl5"),o=g("pl7"),t=g("pl8");
+ const r3=a-b,r3e=r3-z,r6=r3e+c-d,r8=r6-o,r9=r8-t;
+ $("plKpi").innerHTML='<div><small>3 Sof foizli daromad</small><b>'+f(r3,0)+'</b></div><div><small>8 Soliqqa qadar foyda</small><b>'+f(r8,0)+'</b></div><div class="hl"><small>10 Sof foyda</small><b>'+f(r9,0)+'</b></div>';
+ const R=[["1j","Jami foizli daromad","kiritilgan",a],["2k","Jami foizli xarajat","kiritilgan",b],["3","Sof foizli daromad","1j − 2k",r3],["3a–3d","Zaxira xarajatlari","kiritilgan",z],["3e","Zaxiradan keyin","3 − (3a…3d)",r3e],["4h","Foizsiz daromad","kiritilgan",c],["5f","Foizsiz xarajat","kiritilgan",d],["6","Operatsion xarajatgacha","3e + 4h − 5f",r6],["7l","Operatsion xarajatlar","kiritilgan",o],["8","Soliqqa qadar foyda","6 − 7l",r8],["8a","Foyda solig'i","kiritilgan",t],["9 = 10","Sof foyda","8 − 8a",r9]];
+ $("plTab").innerHTML='<thead><tr><th>Qator</th><th>Nomi</th><th>Formula</th><th class="n">mln so\'m</th></tr></thead><tbody>'+R.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="n'+(r[2]!=="kiritilgan"?(r[3]<0?' diff':' okc'):'')+'">'+f(r[3],0)+'</td></tr>').join("")+'</tbody>'}
+["pl1","pl2","pl3","pl4","pl5","pl7","pl8"].forEach(id=>{const x=$(id);if(x)x.addEventListener("input",pl)});pl();
+
+/* ---------- hisob -> qator moslagichi ---------- */
+{const L3a=["56802","56803","56814","56838","56842","57701"],L3b=["56806","56818","56822","56824"],L3c=["56808","56826","56828"],L3d=["56804","56810","56830","56832","56834","56839","56840","57703","57707","56895","57705"];
+ const p3=(c,k)=>c.slice(0,3)===k;
+ function m3(c){const t=c.slice(0,3),n=+t;
+  if(c[0]!=="4"&&c[0]!=="5")return null;
+  if(t==="402")return["1a","foizli daromad: 402 guruhi"];if(t==="404")return["1b","foizli daromad: 404 guruhi"];
+  if(t==="448")return["1c","foizli daromad: 448 guruhi"];if(t==="406"||t==="407")return["1d","foizli daromad: qimmatli qog'ozlar (406, 407)"];
+  if(t==="410")return["1e","foizli daromad: 410 guruhi"];if(t==="412")return["1f","foizli daromad: 412 guruhi"];
+  if((n>=414&&n<=447)||t==="451")return["1g","foizli daromad: kreditlar bo'yicha (414–447, 451)"];
+  if(t==="450")return["1h","foizli daromad: 450 guruhi"];if(t==="449")return["1i","foizli daromad: 449 guruhi"];
+  if(t==="452")return["4a","foizsiz daromad: 452 guruhi"];if(t==="454")return["4b","foizsiz daromad: 454 guruhi"];if(t==="456")return["4c","foizsiz daromad: 456 guruhi"];
+  if(t==="457"||t==="458")return["4d","foizsiz daromad: 457, 458"];
+  if(c==="45994")return["4e yoki 4f","bitta kod ikki qatorga: hisob raqamining oxiriga qarab bo'linadi, qoida etalon muallifidan"];
+  if(c==="45921"||c==="45924")return["4f","foizsiz daromad: 459 ichidagi aniq kodlar"];
+  if(t==="459")return["4g","boshqa foizsiz daromad (459 ning qolgani)"];
+  if(c[0]==="4")return["?","4-sinf, lekin hech bir qatorga tushmadi: yo'riqnomani tekshiring"];
+  if(L3a.includes(c))return["3a","zaxira xarajati, aniq ro'yxat"];if(L3b.includes(c))return["3b","zaxira xarajati, aniq ro'yxat"];
+  if(L3c.includes(c))return["3c","zaxira xarajati, aniq ro'yxat"];if(L3d.includes(c))return["3d","zaxira xarajati, aniq ro'yxat"];
+  if(t==="568"||t==="577")return["?","568/577 guruhi, lekin 3a–3d ro'yxatlarida yo'q: yo'riqnomani tekshiring"];
+  if(t==="501")return["2a","foizli xarajat: talab qilib olinguncha depozitlar"];
+  if(t==="506"||t==="511"||c==="54204"||c==="54206")return["2b","foizli xarajat: muddatli depozitlar (506, 511) va 54204, 54206"];
+  if(t==="516")return["2c","foizli xarajat: 516 guruhi"];if(t==="521")return["2d","foizli xarajat: 521 guruhi"];
+  if(t==="531"||t==="541")return["2f","foizli xarajat: 531, 541"];if(t==="543")return["2h","foizli xarajat: 543 guruhi"];
+  if(["54202","54208","54210","54222","52600"].includes(c)||t==="549")return["2i","boshqa foizli xarajat"];
+  if(t==="551")return["5a","foizsiz xarajat: 551"];if(t==="553")return["5b","foizsiz xarajat: 553"];if(t==="556")return["5c","foizsiz xarajat: 556"];
+  if(t==="557"||t==="558")return["5d","foizsiz xarajat: 557, 558"];if(t==="559")return["5e","foizsiz xarajat: 559"];
+  const op={"561":"7a","562":"7b","563":"7c","564":"7d","565":"7e","566":"7f"};if(op[t])return[op[t],"operatsion xarajat: "+t+" guruhi"];
+  if(c==="56710")return["7g","operatsion xarajat: aniq kod"];if(c==="56714")return["7h","operatsion xarajat: aniq kod"];if(c==="56718")return["7i","operatsion xarajat: aniq kod"];
+  if(t==="567")return["7k","boshqa operatsion xarajat (567 ning qolgani)"];
+  if(t==="569")return["8a","foyda solig'i"];
+  return["?","5-sinf, lekin hech bir qatorga tushmadi: yo'riqnomani tekshiring"]}
+ function m4(c){const t=c.slice(0,3),n=+t;
+  if(c[0]!=="4"&&c[0]!=="5")return null;
+  if(c==="44700"||t==="447")return["1d","kreditlar: 447 guruhi"];
+  if(c==="45117")return["1f","kreditlar: 451 ichidagi aniq kod"];if(c==="45119"||c==="45121")return["1h","kreditlar: 451 ichidagi aniq kod"];
+  if((n>=414&&n<=446)||t==="451")return["1a–1h","kreditlar: qarz oluvchi turiga qarab. Kod va kerak bo'lsa mijoz turi aniqlaydi (qisman)"];
+  if(t==="402")return["2a","banklararo: 402"];if(t==="404")return["2b","banklararo: 404"];
+  if(t==="406"||t==="407")return["3a–3f","qimmatli qog'ozlar: aniq kod bo'yicha"];
+  if(t==="448")return["4a–4e","448 guruhi: aniq kod bo'yicha"];
+  if(t==="450")return["5a","boshqa foizli daromad: 450"];if(t==="410"||t==="412"||t==="449")return["5b","boshqa foizli daromad: 410, 412, 449"];
+  if(t==="501")return["7Aa–7Af","talab qilib olinguncha depozitlar: depozitchi turiga qarab"];
+  if(t==="506"||t==="511")return["7Ba–7Bf","muddatli depozitlar: depozitchi turiga qarab"];
+  if(t==="526")return["8a","boshqa foizli xarajat: 526"];if(t==="531"||t==="541")return["8b","boshqa foizli xarajat: 531, 541"];
+  if(t==="543")return["8c","boshqa foizli xarajat: 543"];if(t==="516"||t==="521"||t==="549"||t==="542")return["8d","boshqa foizli xarajat: 516, 521, 549, 542"];
+  return["—","4-jadvalga kirmaydi: foiz daromadi yoki foiz xarajati emas"]}
+ const CL={"1":"1-sinf: aktiv. Bu holat turidagi hisob: 1-jadval (balans) va 17-jadval (muddat bo'yicha) ga tushadi.","2":"2-sinf: majburiyat. Holat turidagi hisob: 1-jadval va 18-jadval.","3":"3-sinf: kapital. Holat turidagi hisob: 1-jadval va 5-jadval (kapital).","9":"9-sinf: balansdan tashqari. Kafolat va majburiyatlar: 17-jadvalning pastki qismi kabi joylarda."};
+ function mp(){const o=$("mpOut");if(!o)return;const raw=$("mpIn").value.replace(/\D/g,""),c=raw.slice(0,5);
+  if(c.length<5){o.innerHTML='<p class="mut">5 ta raqam kiriting.</p>';return}
+  const a=m3(c),b=m4(c);
+  if(!a){o.innerHTML='<div class="kpi"><div><small>Kod</small><b>'+c+'</b></div><div class="hl"><small>3- va 4-jadval</small><b>kirmaydi</b></div></div><p>'+(CL[c[0]]||"Bunday sinf hisoblar rejasida odatiy emas: kodni tekshiring.")+' 3- va 4-jadval faqat 4-sinf (daromad) va 5-sinf (xarajat) hisoblarini oladi.</p>';return}
+  o.innerHTML='<div class="kpi"><div><small>Kod</small><b>'+c+'</b></div><div class="hl"><small>3-jadval qatori</small><b>'+a[0]+'</b></div><div><small>4-jadval qatori</small><b>'+b[0]+'</b></div></div><p><b>3-jadval:</b> '+a[1]+'.</p><p><b>4-jadval:</b> '+b[1]+'.</p><p class="mut small">Sinf: '+(c[0]==="4"?"4, daromad":"5, xarajat")+'. Bu moslagich dars uchun soddalashtirilgan; ishda amaldagi yo\'riqnoma bilan tekshiring.</p>'}
+ const mi=$("mpIn");if(mi){mi.addEventListener("input",mp);mp()}}
+
+/* ---------- ishora mashqi ---------- */
+{const D=[["1g","44101","12501",-900],["1g","44101","12505",-300],["1g","44101","16307",40],["2a","50106","20206",420],["2a","50110","20208",180],["2a","50106","29801",-25]];
+ const E={"1g":1160,"2a":575};
+ const M={"1. ABS har juftlikka":{f:r=>Math.abs(r[3]),t:"Har juftlik summasiga ABS qo'llandi. Storno juftliklar (+40 daromadda, −25 xarajatda) ham musbatga aylandi va qatorga <b>qo'shildi</b>. Natija: 1g = 1 240, 2a = 625. Etalondan 80 va 50 ga ko'p. Bunday xatoni faqat storno bor kunlarda ko'rasiz, shuning uchun u uzoq vaqt sezilmay qoladi."},
+  "2. Sinf ishorasi":{f:(r,s)=>r[3]*s,t:"Har sana uchun sinf jamisining ishorasi topildi: 4-sinf jami manfiy (−1 160), demak ishora −1; 5-sinf jami musbat (+575), ishora +1. Har juftlik shu ishoraga ko'paytirildi. Daromad musbat chiqdi, storno esa qatorni <b>kamaytirdi</b>. Natija etalon bilan bir xil: 1g = 1 160, 2a = 575."}};
+ const sg=c=>Math.sign(D.filter(r=>r[1][0]===c).reduce((a,r)=>a+r[3],0));
+ function draw(k){const m=M[k];let tot={"1g":0,"2a":0};
+  const rows=D.map(r=>{const v=m.f(r,sg(r[1][0]));tot[r[0]]+=v;return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="n">'+f(r[3],0)+'</td><td class="n">'+f(v,0)+'</td></tr>'}).join("");
+  const sum=["1g","2a"].map(q=>'<tr><td colspan="4"><b>'+q+' qator jami</b> (etalon '+f(E[q],0)+')</td><td class="n '+(tot[q]===E[q]?"okc":"diff")+'">'+f(tot[q],0)+(tot[q]===E[q]?" ✓":" ✗")+'</td></tr>').join("");
+  $("sgTab").innerHTML='<thead><tr><th>Qator</th><th>Hisob kodi</th><th>Kor-hisob</th><th class="n">Manbadagi YTD</th><th class="n">Jadvalga</th></tr></thead><tbody>'+rows+sum+'</tbody>';
+  $("sgTxt").innerHTML=m.t;[...$("sgBtns").children].forEach(x=>x.classList.toggle("on",x.textContent===k))}
+ const b=$("sgBtns");if(b){b.innerHTML=Object.keys(M).map(k=>'<button type="button">'+k+'</button>').join("");b.onclick=e=>{const x=e.target.closest("button");if(x)draw(x.textContent)};draw(Object.keys(M)[0])}}
+
+/* ---------- qisman hisob mashqi ---------- */
+{const T={"08":"jismoniy shaxs","11":"YaTT","09":"xususiy korxona","01":"davlat tashkiloti"};
+ const D=[["Mijoz hisobi 1","08",120],["Mijoz hisobi 2","11",40],["Mijoz hisobi 3","09",300],["Mijoz hisobi 4","08",60],["Mijoz hisobi 5","01",80]];
+ const M={"1. Faqat kod bo'yicha":{f:r=>"bitta qator",t:"Kod hammasini bitta qatorga yubordi: 600 ming bitta qatorda, boshqa qatorlar bo'sh. Jami to'g'ri, lekin taqsimot noto'g'ri. MB aholi va korxonalardan qancha foiz olinganini ko'ra olmaydi. Bu xato 3-jadvalda ko'rinmaydi, chunki u yerda qator bitta."},
+  "2. Mijoz turi bilan":{f:r=>T[r[1]],t:"Har yozuvning ikkinchi tomonidagi mijoz hisobi orqali mijozga, undan mijoz turiga o'tildi. Natija to'rt qatorga taqsimlandi: jismoniy shaxs 180, YaTT 40, xususiy korxona 300, davlat 80. Jami o'sha 600, 3-jadval bilan tenglik saqlandi."}};
+ function draw(k){const m=M[k],agg={};D.forEach(r=>{const q=m.f(r);agg[q]=(agg[q]||0)+r[2]});
+  $("qmTab").innerHTML='<thead><tr><th>Ikkinchi tomon</th><th>Mijoz turi kodi</th><th class="n">Foiz, ming</th><th>Qaysi qatorga</th></tr></thead><tbody>'+D.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="n">'+f(r[2],0)+'</td><td>'+m.f(r)+'</td></tr>').join("")+Object.keys(agg).map(q=>'<tr><td colspan="2"><b>Qator: '+q+'</b></td><td class="n"><b>'+f(agg[q],0)+'</b></td><td></td></tr>').join("")+'</tbody>';
+  $("qmTxt").innerHTML=m.t;[...$("qmBtns").children].forEach(x=>x.classList.toggle("on",x.textContent===k))}
+ const b=$("qmBtns");if(b){b.innerHTML=Object.keys(M).map(k=>'<button type="button">'+k+'</button>').join("");b.onclick=e=>{const x=e.target.closest("button");if(x)draw(x.textContent)};draw(Object.keys(M)[0])}}
+
 /* ---------- DQ mashqi ---------- */
 {const H=["Shartnoma ID","JShShIR","Valyuta","Kredit turi","Qoldiq","Muddati o'tgan","Kechikish kuni"];
  const R=[["K-1001","30101900000011","000","KT_01","45,0","0","0"],["K-1002","","000","KT_02","12,5","0","0"],["K-1003","3010290000002","000","KT_01","80,0","0","0"],["K-1004","30103900000033","0","KT_03","5,2","1,1","0"],
@@ -2160,7 +2772,25 @@ q61:[["Sverka (solishtirish) nima?",["Hisobotni chiroyli qilish","Hisobot raqaml
  ["Sverkada nega FULL OUTER JOIN kerak?",["Tezroq ishlaydi","Ikkala tomonda ham bor bo'lmagan qatorlarni ko'rsatadi","Sintaksis qisqa","Farqi yo'q"],1,"INNER JOIN da hisobotda yo'q hisob umuman ko'rinmaydi, ya'ni farq yashirinadi."],
  ["BCBS 239 nima haqida?",["Kapital talablari","Risk ma'lumotlarini yig'ish va hisobot berish tamoyillari","Karta to'lovlari","Valyuta kursi"],1,"2013-yilgi tamoyillar: ma'lumot to'liq, aniq, o'z vaqtida va tekshiriladigan bo'lishi kerak."],
  ["Hisobot qatorlari soni o'tgan oydan 30% kamaysa nima qilish kerak?",["E'tibor bermaslik","Yuborishdan oldin sababini topish","Darhol yuborish","Qatorlarni qo'lda qo'shish"],1,"Keskin o'zgarish odatda filtr, sana yoki JOIN xatosidan. Sabab biznesda bo'lsa ham, uni tushuntira olish kerak."],
- ["Hisobot tayyor deb qachon aytish mumkin?",["SQL xatosiz ishlaganda","Balans bilan solishtirilgan, DQ dan o'tgan, o'zgarishlari tushuntirilgan bo'lsa","Fayl yaratilganda","Rahbar so'raganda"],1,"SQL ishlashi faqat boshlanish. Raqamlar to'g'riligi sverka va tekshiruvlar bilan isbotlanadi."]]};
+ ["Hisobot tayyor deb qachon aytish mumkin?",["SQL xatosiz ishlaganda","Balans bilan solishtirilgan, DQ dan o'tgan, o'zgarishlari tushuntirilgan bo'lsa","Fayl yaratilganda","Rahbar so'raganda"],1,"SQL ishlashi faqat boshlanish. Raqamlar to'g'riligi sverka va tekshiruvlar bilan isbotlanadi."]],
+q71:[["3-jadval (foyda va zarar) qaysi turdagi jadval?",["Holat: oy oxiridagi qoldiq","Oqim: yil boshidan aylanma","Holat + muddat","Faqat valyuta bo'yicha"],1,"Daromad va xarajat davr davomida yig'iladi, shuning uchun 3-jadval har sana uchun yil boshidan aylanma (YTD) oladi."],
+ ["Yo'riqnomada \"40200\" deb yozilgan. SQL da bu nima?",["Faqat 40200 kodli hisob","402 bilan boshlanadigan barcha hisoblar","40200 dan katta kodlar","Hech narsa"],1,"Oxiri 00 bo'lgan kod butun guruhni bildiradi: SUBSTR(kod,1,3) = '402'."],
+ ["\"Tegishli qismi\" yoki \"qisman\" degan so'z nimani bildiradi?",["Qatorni o'tkazib yuborish mumkin","Faqat kod yetmaydi, mijoz turi yoki shartnoma kabi qo'shimcha belgi kerak","Summani yarmiga bo'lish kerak","Qator faqat valyutada"],1,"Bunday qatorda bitta kod bir nechta qatorga bo'linadi. Bo'lish uchun hisobni mijoz yoki shartnomaga ulash kerak."],
+ ["17- va 18-jadvalda muddat qayerdan olinadi?",["Balans kodidan","Shartnomaning tugash sanasi yoki to'lov grafigidan","Mijoz turidan","Valyutadan"],1,"Hisobot sanasidan shartnoma tugash sanasigacha kunlar sanaladi va savatchaga solinadi."],
+ ["Hisobot sanasi 31.12, kredit 15.02 da tugaydi (46 kun). Qaysi savatcha?",["8–30 kun","31–90 kun","91–180 kun","Muddatsiz"],1,"46 kun 31 dan 90 gacha oraliqda."],
+ ["CASE ning \"else\" qismiga tushgan hisoblar bilan nima qilish kerak?",["E'tibor bermaslik","Alohida chiqarib ko'rish: hech bir hisob tushib qolmaganini tekshirish","O'chirish","Birinchi qatorga qo'shish"],1,"\"Else\" ga tushganlar ro'yxati moslashda unutilgan kod yoki yangi ochilgan hisobni ko'rsatadi."]],
+q72:[["3-jadvalda 3-qator (sof foizli daromad) qanday hisoblanadi?",["1j + 2k","1j − 2k","1j − 3a","4h − 5f"],1,"Olingan foiz minus to'langan foiz."],
+ ["Nega so'rov kalendar (yilning har kuni) bilan boshlanadi?",["Tezroq ishlashi uchun","Harakat bo'lmagan kunlarda ham YTD summa chiqishi uchun","Bayramlarni olib tashlash uchun","MB talab qilgani uchun"],1,"Kunlik summa faqat harakat bo'lgan kunlarda bor. Kalendar bilan ko'paytirib, har kunga oldingi YTD ni olib o'tamiz."],
+ ["Har juftlik summasiga ABS qo'llash nimaga olib keladi?",["Hech narsaga","Storno musbatga aylanib, qatorga qo'shiladi","Daromad manfiy chiqadi","Jami nolga teng bo'ladi"],1,"Storno qatorni kamaytirishi kerak. Ishorani sinf jamisidan olish to'g'ri."],
+ ["Jami qatorlar qaysi summalardan yig'iladi?",["Yaxlitlanmagan hisob summalaridan","Yaxlitlangan bola qatorlardan","Etalondan","Faqat 1j dan"],1,"Shunda jadvalda jami bolalar yig'indisiga aniq teng chiqadi."],
+ ["CASE da aniq kod (masalan, 56710) va umumiy guruh (567) qaysi tartibda yoziladi?",["Guruh oldin","Aniq kod oldin, guruh keyin","Tartib muhim emas","Ikkalasi bitta WHEN da"],1,"CASE birinchi mos shartda to'xtaydi. Guruh oldin tursa, aniq kod umumiy qatorga tushib ketadi."],
+ ["Bir kunni yuklashda butun yil o'chib ketdi. Sabab ehtimoli?",["ORDER BY","Bo'limlarni almashtirmasdan butun jadvalni qayta yozish (INSERT OVERWRITE)","ROUND","SUBSTR"],1,"Faqat yangi sanalar bo'limini almashtiradigan rejimda yozish kerak."]],
+q73:[["4-jadval 3-jadvaldan nimasi bilan farq qiladi?",["Boshqa sinf hisoblarini oladi","Foizli daromad va xarajatni qarz oluvchi, qimmatli qog'oz va depozitchi turi bo'yicha ochib beradi","Holat turidagi jadval","Faqat valyutada"],1,"Hisoblar o'sha, lekin qatorlar batafsilroq."],
+ ["Daromad hisobining egasi kim?",["Qarz oluvchi","Bankning o'zi","MB","Depozitchi"],1,"Shuning uchun qarz oluvchi turini provodkaning ikkinchi tomonidagi mijoz hisobi orqali topamiz."],
+ ["\"Qisman\" qator uchun to'g'ri yo'l?",["Faqat balans kodi","Mijoz hisobi → shartnoma → mijoz → mijoz turi","Summani teng bo'lish","Etalondan ko'chirish"],1,"Kod qaysi guruh ekanini, mijoz turi esa guruh ichidagi aniq qatorni beradi."],
+ ["3- va 4-jadval o'rtasida qaysi tenglik tekshiriladi?",["1j = 9","1j = 6 va 2k = 9","3 = 6","10 = 9"],1,"Ikkalasi bir xil foiz hisoblaridan yig'iladi: jami foizli daromad va jami foizli xarajat teng chiqishi kerak."],
+ ["Mijozlar jadvali omborga yuklanmagan. To'g'ri yo'l?",["Qisman qatorlarni yashirish","Qaysi qatorlar to'liq emasligini yozish va jadvalni yuklashni so'rash","Summani taxminan bo'lish","Hisobotni yubormaslik"],1,"Kamchilikni ochiq hujjatlashtiring. Vaqtincha qaror etalonga qarab va yozib qo'yilgan bo'lsin."]]
+};
  Object.keys(Q).forEach(id=>{const el=$(id);if(!el)return;let ok=0,done=0;const n=Q[id].length;
   el.innerHTML=Q[id].map((q,i)=>'<div class="q" data-i="'+i+'"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join("")+'</div><div class="ex"></div></div>').join("")+'<p class="score"></p>';
   const sc=el.querySelector(".score");const upd=()=>{sc.textContent="To'g'ri javoblar: "+ok+" / "+n+(done===n?(ok===n?" · a'lo!":" · xato qilinganlarini qayta o'qib chiqing"):"")};upd();
